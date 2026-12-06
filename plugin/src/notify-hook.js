@@ -12,66 +12,31 @@
 // just re-arms the pane's dedupe marker. herdr's status detection is
 // heuristic and can flap, so nothing is sent unless the status still holds
 // after the debounce.
-//
-// Event JSON shape, captured empirically against a live herdr 0.7.5 (note
-// the envelope `event` name is snake_case on the wire even though the
-// manifest hook subscribes to the dot name `pane.agent_status_changed`):
-//
-//   {"event":"pane_agent_status_changed",
-//    "data":{"type":"pane_agent_status_changed","pane_id":"wV:p1",
-//            "workspace_id":"wV","agent_status":"blocked","agent":"claude"}}
-//
-// `agent` (and per herdr source: `title`, `display_agent`, `state_labels`)
-// are optional; herdr's wire shapes carry no stability guarantee, so parsing
-// is lenient — only `data.pane_id` and `data.agent_status` are required and
-// unknown fields are ignored.
 
-import { spawn } from "node:child_process";
 import { createHash } from "node:crypto";
-import { mkdirSync, readFileSync, renameSync, rmSync, writeFileSync } from "node:fs";
+import { mkdirSync, readFileSync, rmSync } from "node:fs";
 import { join } from "node:path";
 import { setTimeout as sleep } from "node:timers/promises";
 
-import { encryptNotificationEnvelope } from "./notification-envelope.js";
-import { readNotificationConfig } from "./notification-config.js";
-import { refreshSidebarSnapshotForEvent } from "./sidebar-config.js";
 import { forDisplay, optionalText } from "./display-text.js";
+import {
+  APNS_ENVIRONMENTS,
+  KEY_BYTES,
+  isMainModule,
+  parseStatusEvent,
+  postRelayPush,
+  requireEnv,
+  runHerdr,
+  writeAtomic,
+} from "./hook-runtime.js";
+import { readNotificationConfig } from "./notification-config.js";
+import { encryptNotificationEnvelope } from "./notification-envelope.js";
 import { deliversToSession, hookSession, sessionStateDir } from "./session.js";
+import { refreshSidebarSnapshotForEvent } from "./sidebar-config.js";
 
 // Statuses that notify (ADR 0008: Working/Idle transitions never do), keyed
 // by the registration file's per-device `notify` preference flag they gate on.
 const NOTIFY_FLAG_BY_STATUS = { blocked: "blocked", done: "done" };
-
-const SEND_ATTEMPTS = 3;
-const REQUEST_TIMEOUT_MS = 10_000;
-const KEY_BYTES = 32;
-const APNS_ENVIRONMENTS = new Set(["production", "sandbox"]);
-
-/** Parse HERDR_PLUGIN_EVENT_JSON leniently: require pane id and status only. */
-function parseStatusEvent(raw) {
-  let parsed;
-  try {
-    parsed = JSON.parse(raw);
-  } catch {
-    throw new Error("HERDR_PLUGIN_EVENT_JSON is not JSON");
-  }
-  const data = parsed?.data;
-  const paneId = data?.pane_id;
-  const status = data?.agent_status;
-  if (typeof paneId !== "string" || paneId.length === 0) {
-    throw new Error("event data.pane_id missing");
-  }
-  if (typeof status !== "string" || status.length === 0) {
-    throw new Error("event data.agent_status missing");
-  }
-  return {
-    paneId,
-    status: status.toLowerCase(),
-    agentKind: optionalText(data.agent),
-    workspaceId: optionalText(data.workspace_id),
-    title: optionalText(data.title),
-  };
-}
 
 /**
  * Read the Notification Registration file (`notifications.json`, contract in
@@ -79,7 +44,7 @@ function parseStatusEvent(raw) {
  * a malformed device entry is skipped, never fatal for its neighbors. Only
  * entries delivered to this hook's herdr session count (src/session.js).
  */
-function readEligibleDevices(configDir, status, session) {
+export function readEligibleDevices(configDir, status, session) {
   const flag = NOTIFY_FLAG_BY_STATUS[status];
   let file;
   try {
@@ -102,13 +67,8 @@ function readEligibleDevices(configDir, status, session) {
   return devices;
 }
 
-/**
- * Drop pruned tokens from the registration file, preserving every field this
- * plugin does not understand (additive v1 metadata must survive the rewrite).
- * Atomic temp-file + rename, like every writer of this file; a concurrent
- * app-side rewrite is last-writer-wins, and the next 410 re-prunes.
- */
-function pruneTokens(configDir, tokens) {
+/** Remove dead tokens (APNs 410 Unregistered) from notifications.json atomically. */
+export function pruneTokens(configDir, tokens) {
   const path = join(configDir, "notifications.json");
   let file;
   try {
@@ -117,22 +77,16 @@ function pruneTokens(configDir, tokens) {
     return;
   }
   if (file?.v !== 1 || !Array.isArray(file.devices)) return;
-  file.devices = file.devices.filter((entry) => !tokens.has(entry?.token));
-  const temp = `${path}.tmp-${process.pid}`;
-  writeFileSync(temp, JSON.stringify(file));
-  renameSync(temp, path);
+  const kept = file.devices.filter((entry) => !tokens.has(entry?.token));
+  if (kept.length === file.devices.length) return;
+  writeAtomic(path, `${JSON.stringify({ ...file, devices: kept }, null, 2)}\n`);
 }
 
-// Per-pane dedupe state under HERDR_PLUGIN_STATE_DIR: the last status this
-// hook actually delivered a push for, cleared once a different status is
-// confirmed to hold. Pane ids go through base64url so ids never have to be
-// filesystem-safe. `stateDir` is already the session's state directory, so
-// panes with the same id in different herdr sessions dedupe independently.
 function statePath(stateDir, paneId) {
   return join(stateDir, "notify", `${Buffer.from(paneId, "utf8").toString("base64url")}.json`);
 }
 
-function readLastNotified(stateDir, paneId) {
+export function readLastNotified(stateDir, paneId) {
   try {
     const state = JSON.parse(readFileSync(statePath(stateDir, paneId), "utf8"));
     return typeof state?.last_notified_status === "string" ? state.last_notified_status : null;
@@ -141,40 +95,25 @@ function readLastNotified(stateDir, paneId) {
   }
 }
 
-function writeLastNotified(stateDir, paneId, status) {
-  const path = statePath(stateDir, paneId);
+export function writeLastNotified(stateDir, paneId, status) {
   mkdirSync(join(stateDir, "notify"), { recursive: true });
-  const temp = `${path}.tmp-${process.pid}`;
-  writeFileSync(temp, JSON.stringify({ pane: paneId, last_notified_status: status }));
-  renameSync(temp, path);
+  writeAtomic(
+    statePath(stateDir, paneId),
+    JSON.stringify({ pane: paneId, last_notified_status: status }),
+  );
 }
 
-function clearLastNotified(stateDir, paneId) {
+export function clearLastNotified(stateDir, paneId) {
   rmSync(statePath(stateDir, paneId), { force: true });
 }
 
-/** Run a herdr CLI subcommand and collect its exit code and streams. */
-function runHerdr(binPath, args) {
-  return new Promise((resolve, reject) => {
-    const child = spawn(binPath, args, { stdio: ["ignore", "pipe", "pipe"] });
-    let stdout = "";
-    let stderr = "";
-    child.stdout.on("data", (chunk) => (stdout += chunk));
-    child.stderr.on("data", (chunk) => (stderr += chunk));
-    child.on("error", reject);
-    child.on("close", (code) => resolve({ code, stdout, stderr }));
-  });
-}
-
 /**
- * Re-check the pane's current Agent Status through the herdr CLI
- * (`herdr agent get <pane>` answers `{"result":{"agent":{"agent_status":...}}}`
- * on the same wire shape as `agent.list`; verified against herdr 0.7.5).
+ * Re-check the pane's current Agent Status through the herdr CLI.
  * Returns null when the agent is gone (`agent_not_found`); any other failure
  * throws, so an un-runnable re-check fails closed instead of notifying blind.
  */
-async function currentAgentStatus(binPath, paneId) {
-  const result = await runHerdr(binPath, ["agent", "get", paneId]);
+export async function currentAgentStatus(binPath, paneId, options) {
+  const result = await runHerdr(binPath, ["agent", "get", paneId], options);
   let parsed;
   try {
     parsed = JSON.parse(result.stdout);
@@ -200,18 +139,11 @@ async function currentAgentStatus(binPath, paneId) {
   };
 }
 
-/**
- * Resolve a workspace's display label — the project name the app's alert
- * leads with (`herdr workspace get <id>` answers
- * `{"result":{"workspace":{"label":...}}}`; verified against herdr 0.7.5).
- *
- * Purely decorative, so every failure yields null: a Host that cannot answer
- * still notifies, one step less specific.
- */
-async function workspaceLabel(binPath, workspaceId) {
+/** Resolve a workspace's display label; decorative only so failures yield null. */
+export async function workspaceLabel(binPath, workspaceId, options) {
   if (workspaceId === null) return null;
   try {
-    const result = await runHerdr(binPath, ["workspace", "get", workspaceId]);
+    const result = await runHerdr(binPath, ["workspace", "get", workspaceId], options);
     if (result.code !== 0) return null;
     return optionalText(JSON.parse(result.stdout)?.result?.workspace?.label);
   } catch {
@@ -220,12 +152,10 @@ async function workspaceLabel(binPath, workspaceId) {
 }
 
 /**
- * The `apns-collapse-id` passed through the relay so a newer status replaces
- * an older notification for the same pane. Keyed by the device's Notification
- * Key so it stays opaque: the relay can neither read nor dictionary-guess the
- * pane id behind it. 16 bytes -> 22 chars, well under APNs' 64-byte cap.
+ * Keyed `apns-collapse-id` (16 bytes -> 22 chars) so newer status replaces
+ * older notifications for the same pane without leaking pane ids to the relay.
  */
-function collapseKeyFor(key, paneId) {
+export function collapseKeyFor(key, paneId) {
   return createHash("sha256")
     .update(key)
     .update("HERDR-NOTIFY-COLLAPSE:")
@@ -235,94 +165,55 @@ function collapseKeyFor(key, paneId) {
     .toString("base64url");
 }
 
-/**
- * POST one push, retrying transient failures (network errors, 429, 5xx) up
- * to SEND_ATTEMPTS. The relay itself never retries by design (ADR 0008).
- * Returns "ok", "pruned" (APNs 410 Unregistered: the token is dead), or a
- * thrown Error for a delivery that conclusively failed.
- */
-async function postPush(relayUrl, device, envelope, collapse, retryDelayMs) {
-  const body = JSON.stringify({ token: device.token, env: device.env, envelope, collapse });
-  let lastFailure = "";
-  for (let attempt = 1; attempt <= SEND_ATTEMPTS; attempt += 1) {
-    if (attempt > 1) await sleep(retryDelayMs);
-    let response;
-    try {
-      response = await fetch(`${relayUrl}/push`, {
-        method: "POST",
-        headers: { "content-type": "application/json" },
-        body,
-        signal: AbortSignal.timeout(REQUEST_TIMEOUT_MS),
-      });
-    } catch (error) {
-      lastFailure = `relay unreachable: ${error.message}`;
-      continue;
-    }
-    if (response.ok) return "ok";
-    const detail = (await response.text().catch(() => "")).slice(0, 200);
-    if (response.status === 410) return "pruned";
-    lastFailure = `relay answered ${response.status}: ${detail}`;
-    if (response.status !== 429 && response.status < 500) break;
-  }
-  throw new Error(`push for token ${device.token.slice(0, 8)}… failed: ${lastFailure}`);
-}
-
-function requireEnv(name) {
-  const value = process.env[name];
-  if (typeof value !== "string" || value.length === 0) {
-    throw new Error(`${name} is not set; this script must run as a herdr event hook`);
-  }
-  return value;
-}
-
-async function main() {
-  const configDir = requireEnv("HERDR_PLUGIN_CONFIG_DIR");
+export async function runNotifyHook({
+  env = process.env,
+  sleepFn = sleep,
+  nowFn = Date.now,
+  fetchFn = fetch,
+  spawnFn,
+} = {}) {
+  const configDir = requireEnv("HERDR_PLUGIN_CONFIG_DIR", env);
   refreshSidebarSnapshotForEvent(configDir);
-  const eventJson = requireEnv("HERDR_PLUGIN_EVENT_JSON");
-  const session = hookSession();
-  const stateDir = sessionStateDir(requireEnv("HERDR_PLUGIN_STATE_DIR"), session);
-  const binPath = requireEnv("HERDR_BIN_PATH");
+  const eventJson = requireEnv("HERDR_PLUGIN_EVENT_JSON", env);
+  const session = hookSession(env);
+  const stateDir = sessionStateDir(requireEnv("HERDR_PLUGIN_STATE_DIR", env), session);
+  const binPath = requireEnv("HERDR_BIN_PATH", env);
 
   const event = parseStatusEvent(eventJson);
-  const timestamp = Math.floor(Date.now() / 1000);
+  const timestamp = Math.floor(nowFn() / 1000);
   const config = readNotificationConfig(configDir);
   const notifyWorthy = event.status in NOTIFY_FLAG_BY_STATUS;
 
   // Cheap exits before burning a 5 s debounce process on a no-op.
   const lastNotified = readLastNotified(stateDir, event.paneId);
-  if (notifyWorthy && lastNotified === event.status) return; // dedupe
-  if (!notifyWorthy && lastNotified === null) return; // nothing to send or re-arm
+  if (notifyWorthy && lastNotified === event.status) return;
+  if (!notifyWorthy && lastNotified === null) return;
   if (notifyWorthy && readEligibleDevices(configDir, event.status, session).length === 0) return;
-  // Debounce: only a status that still holds after the sleep notifies
-  // (or re-arms), so detection flapping never reaches the user.
-  await sleep(config.debounceMs);
-  const current = await currentAgentStatus(binPath, event.paneId);
+
+  await sleepFn(config.debounceMs);
+  const herdrOpts = spawnFn ? { spawnFn } : undefined;
+  const current = await currentAgentStatus(binPath, event.paneId, herdrOpts);
   if (current === null) {
-    clearLastNotified(stateDir, event.paneId); // agent gone; state is stale
+    clearLastNotified(stateDir, event.paneId);
     return;
   }
-  if (current.status !== event.status) return; // moved on; a newer event owns it
+  if (current.status !== event.status) return;
 
   if (!notifyWorthy) {
-    clearLastNotified(stateDir, event.paneId); // confirmed departure re-arms the pane
+    clearLastNotified(stateDir, event.paneId);
     return;
   }
-  // Re-read both after the sleep: a concurrent invocation may have delivered,
-  // and the app may have rewritten the registration file meanwhile.
   if (readLastNotified(stateDir, event.paneId) === event.status) return;
   const devices = readEligibleDevices(configDir, event.status, session);
   if (devices.length === 0) return;
 
-  // The re-check is the fresher read for anything that can change while the
-  // debounce sleeps (the title moves with the agent's task); the event is the
-  // fallback for whatever it did not carry.
   const workspaceId = current.workspaceId ?? event.workspaceId;
   const payload = {
     paneId: event.paneId,
     agentKind: event.agentKind ?? current.agentKind ?? "unknown",
     status: event.status,
     timestamp,
-    project: forDisplay(await workspaceLabel(binPath, workspaceId)),
+    project: forDisplay(await workspaceLabel(binPath, workspaceId, herdrOpts)),
     title: forDisplay(current.title ?? event.title),
   };
   const pruned = new Set();
@@ -332,7 +223,15 @@ async function main() {
     const envelope = encryptNotificationEnvelope(payload, device.key);
     const collapse = collapseKeyFor(device.key, event.paneId);
     try {
-      const outcome = await postPush(config.relayUrl, device, envelope, collapse, config.retryDelayMs);
+      const outcome = await postRelayPush({
+        relayUrl: config.relayUrl,
+        body: { token: device.token, env: device.env, envelope, collapse },
+        tokenForLog: device.token,
+        retryDelayMs: config.retryDelayMs,
+        handleRelayOrigin413: false,
+        fetchFn,
+        sleepFn,
+      });
       if (outcome === "ok") delivered = true;
       else pruned.add(device.token);
     } catch (error) {
@@ -344,7 +243,9 @@ async function main() {
   if (failures.length > 0) throw new Error(failures.join("; "));
 }
 
-main().catch((error) => {
-  console.error(`notify-hook: ${error.message}`);
-  process.exit(1);
-});
+if (isMainModule(import.meta.url)) {
+  runNotifyHook().catch((error) => {
+    console.error(`notify-hook: ${error.message}`);
+    process.exit(1);
+  });
+}
