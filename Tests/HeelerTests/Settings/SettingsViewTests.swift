@@ -33,6 +33,7 @@ struct SettingsViewTests {
                 .deletingLastPathComponent()
                 .deletingLastPathComponent()
                 .deletingLastPathComponent()
+                .deletingLastPathComponent()
                 .appendingPathComponent("README.md"),
             encoding: .utf8)
         let headingSlugs = readme.split(separator: "\n")

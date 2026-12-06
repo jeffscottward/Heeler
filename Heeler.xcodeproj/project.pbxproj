@@ -1151,6 +1151,17 @@
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
+		0088302BC930C9E5BB425154 /* Pairing */ = {
+			isa = PBXGroup;
+			children = (
+				702DF66CBA3DE023470DBA1F /* PairingCeremonyE2ETests.swift */,
+				1F0763484EE05424146492C1 /* PairingCeremonyTests.swift */,
+				D419158B027AF5F38B73AD8B /* PairingCodeTests.swift */,
+				D026719294E631141C3A59F9 /* PairingScanStoreTests.swift */,
+			);
+			path = Pairing;
+			sourceTree = "<group>";
+		};
 		05DC6D554803BA85DEE09121 /* HeelerWidgets */ = {
 			isa = PBXGroup;
 			children = (
@@ -1163,209 +1174,59 @@
 			path = HeelerWidgets;
 			sourceTree = "<group>";
 		};
-		11AC34F8912DA80C6DF2524F /* HeelerTests */ = {
+		0730A386714E65CD6675FB30 /* Session */ = {
 			isa = PBXGroup;
 			children = (
-				A8CFADE255E1F943BC2DCED5 /* AgentActivityContentBuilderTests.swift */,
-				519305F6554977DB6C5E93F2 /* AgentActivityContentStateTests.swift */,
-				F7E3DCBFDF3ED4A63CBC1B3C /* AgentActivityEnvelopeTests.swift */,
-				3A62B60BB8431BE061FAA21B /* AgentActivityLinkTests.swift */,
-				B39CBCF8D249D054DC71463E /* AgentActivityPresentationTests.swift */,
-				362EF66CE6DA07688C3E5F63 /* AgentComposerStoreTests.swift */,
-				0CBB19433AC9C494DFDC36FE /* AgentDirectInputTests.swift */,
-				FF744C06B0CAE716C1EDFAF4 /* AgentFocusCoordinatorTests.swift */,
-				D588CA22544907E638437FEA /* AgentInputModeSettingsTests.swift */,
-				884AFF5E583F527547B61F95 /* AgentLayoutTokensEditingTests.swift */,
-				339D4420C252520C745B20FA /* AgentListFieldsEditorTests.swift */,
-				58E018A4C6816BAEEACB96FA /* AgentListFieldsPreviewTests.swift */,
-				64D3B8E2EB97A8376B333914 /* AgentNameTests.swift */,
-				0A319930B80D42FB33DC8E42 /* AgentNotificationBannerStoreTests.swift */,
-				9D5CBA3E14F186170A2EF2CA /* AgentNotificationRendererTests.swift */,
-				8F1676B4E6BAB1C28E5596A7 /* AgentNotificationRouterTests.swift */,
-				8B02412C186BA855DFD9379A /* AgentNotificationRoutingTests.swift */,
-				A5F3C1C292639BE08C0F7A7A /* AgentReferenceInsertionTests.swift */,
-				08B2655F8FDE37EAC2615457 /* AgentRouteTests.swift */,
-				486179D8400BD10ECC235EFE /* AgentRowLayoutResolverTests.swift */,
-				2E6197EAECAF3B4FFE220A04 /* AgentRowLayoutStoreTests.swift */,
-				431389855EAA66004BCCB5B9 /* AgentRowLayoutTests.swift */,
-				65694F7E35A3A8B1148AC4B2 /* AgentRowRendererTests.swift */,
-				DAE64E99236F74704520FFC1 /* AgentSceneDirectoryTests.swift */,
-				4A6481A3DABC8178E3FA8EF7 /* AgentSessionUsageTests.swift */,
-				48B853441AF972F5F05ADA67 /* AgentStatusPaletteTests.swift */,
-				E9B93EC423746B334EF06419 /* AgentSurfaceReplacementTests.swift */,
-				591775602B1028102AE578BC /* AgentTerminalCacheTests.swift */,
-				CFB39D40748D247CC747A83D /* AppActivityCoordinatorTests.swift */,
-				12CB6AC68294D97226EBF857 /* AppAppearanceSettingsTests.swift */,
-				0B248F9372687FDBE3AD24A1 /* AppForegroundRecoveryTests.swift */,
-				E9F961651EBA7FE1BEE00647 /* AppModelActivityDriverTests.swift */,
 				93417EFE29FA2DC3DD3FAF9F /* AsyncDeadlineTests.swift */,
-				D6BD5F61844F525B628AB358 /* AttachRestorationTraceTests.swift */,
-				8C5A562F5A01AE08691B8479 /* AttachTerminalStoreTests.swift */,
-				AE9AF5C6F7066900959E7E10 /* AttachUserMessageIndexTests.swift */,
-				84CC93E620D5254CA5F78142 /* ChangesAutoRefreshTests.swift */,
-				637FE4ECC32F7832D736B4B4 /* ChangesBadgeTests.swift */,
-				9D52F3F413A577A7598C79CE /* ChangesFailureViewTests.swift */,
-				2905384D9D07E0D9AAA247B2 /* ChangesFieldHostE2ETests.swift */,
-				0081CF87748BCA49AA6AA0A2 /* ChangesFreshnessTests.swift */,
-				C95D54E57FAA5D28C8899229 /* ChangesGitExecGateTests.swift */,
-				4C8B9FEF2650D7531C179D84 /* ChangesReferenceScrollMeasurementTests.swift */,
-				9D52C938A9D232CF78A21B91 /* ChangesReferenceTests.swift */,
-				A85BEEEB7C05665A86483C54 /* ChangesReferenceViewTests.swift */,
-				BB1F4711A688E588FEC33628 /* ChangesStoreFailureStateTests.swift */,
-				700B391A94138D2BA001EF15 /* ChangesStoreLineCountsTests.swift */,
-				B8CED98B7391322645A4073D /* ChangesStoreTests.swift */,
-				E7DCACA2FB4440071032D467 /* ChangesUntrackedDirectoryTests.swift */,
-				0381E017F0669FCFD5D64A74 /* ChangesViewTests.swift */,
-				414B652A16576BEDEE9AE000 /* ClosePaneStoreTests.swift */,
-				F4616CECA2722086A6B8B490 /* ComposerAttachmentTests.swift */,
-				239FD696B72E804AE3D85D72 /* ComposerStagingStoreTests.swift */,
-				443200EE85ADB91172DCFA90 /* ConsoleAgentSearchTests.swift */,
-				DD56934BD448DF367CCC8C27 /* ConsoleCommandTests.swift */,
-				86F44B0C95580FC88ED880FD /* ConsoleDetailPresentationTests.swift */,
-				9D22BD103F3CD9127066426E /* ConsoleEmptyDetailPresentationTests.swift */,
-				107722DE7ECD0406951E6B74 /* ConsoleHostSectionHeaderPresentationTests.swift */,
-				512561E4D83FFB6575A1A8A5 /* ConsoleHostStatusPresentationTests.swift */,
-				4D0218973C687D6D07E82963 /* ConsoleListPresentationStoreTests.swift */,
-				73FE6F616BC224304FEBA2F8 /* ConsoleSheetPresentationTests.swift */,
-				BFF345ABEDF3CCB4D5748354 /* ConsoleSplitPresentationTests.swift */,
-				00807A3942817BEE9800534F /* ConsoleStoreTests.swift */,
-				5825AEB7185E363AE08F8EB1 /* ConsoleTabBarBridgeTests.swift */,
-				D67C65FCE91D863F4028B886 /* ConsoleTerminalInventoryTests.swift */,
-				BEFE51A74497E9691DBD8D7D /* DemoScreenshotModeTests.swift */,
-				8D2A24209EC3661CE162743E /* DetailCrossfadeTests.swift */,
-				7FCA00B5F2A05A599D74FCCE /* DeviceKeyStoreTests.swift */,
-				016BA41A48C6D6CCCEB10A47 /* DeviceKeyTests.swift */,
-				8F843828086E986BFD3FD15F /* DiffLayoutPolicyTests.swift */,
-				F7C4030E0C3CCF493C11B0DE /* DiffLayoutSettingsTests.swift */,
-				88442EF4C1A2660C9FCD59C8 /* DiffWordChangesTests.swift */,
-				D8B3366BC1B0D37A0C4EE525 /* EdgeDockSettingsTests.swift */,
 				FE302F516B139F4BADCEC6CB /* EventsSessionBufferingTests.swift */,
 				823B2239BDC425FCE456B625 /* EventsSessionKeepaliveTests.swift */,
 				2F565A5BE8CC4ABA3FA10D57 /* EventsSessionLatencyTests.swift */,
 				39AD641EA732307D72698216 /* EventsSessionSubscriptionsTests.swift */,
+				10AE622E38561E17538A561C /* HeelerSSHErrorMappingTests.swift */,
+				F75E8F9733C77314E6D222AC /* HeelerSSHNativeRuntimeTests.swift */,
+				3801638051F3E5F394CF3FBD /* ReconnectPolicyTests.swift */,
+				1687276C209247FF9FC1534A /* RequestFailurePresentationTests.swift */,
+				A579E1DA3F59AFBC3ECAD69C /* SSHChannelAdmissionTests.swift */,
+				65CFDDFD7A676ECD4EF29BDE /* SSHSourcePolicyTests.swift */,
+				07528112F1EC851708049E85 /* TerminalAttachTests.swift */,
+				C74CE585C09A319294FB635B /* TransportErrorPresentationTests.swift */,
+				39097FA876A0165AA704BF8B /* WindowsTerminalChannelTests.swift */,
+			);
+			path = Session;
+			sourceTree = "<group>";
+		};
+		0920E1B03685E033E5DAE3B9 /* Diff */ = {
+			isa = PBXGroup;
+			children = (
+				8F843828086E986BFD3FD15F /* DiffLayoutPolicyTests.swift */,
+				88442EF4C1A2660C9FCD59C8 /* DiffWordChangesTests.swift */,
 				AED1F486D6B44C92C51C34A6 /* FileDiffLayoutViewTests.swift */,
 				0E7D152A663A30A0CDA92640 /* FileDiffListChangeTests.swift */,
 				522C42411A137F250F9EEC87 /* FileDiffScrollMeasurementTests.swift */,
 				35E6BC45323A234D71ABFB4D /* FileDiffStoreTests.swift */,
 				6EB7F8E3CF7CB7532CD1D60B /* FileDiffViewTests.swift */,
-				3413A0AA0CA38E695DAA75C6 /* FilePatchTransportSeamTests.swift */,
-				0C833B5BA50276247A54258B /* FilePreparerTests.swift */,
-				D5C058D102046A707547A0FD /* GeneratedWireTypesTests.swift */,
-				233075006FC2C8907BBFF40F /* GitBranchNameTests.swift */,
-				F005A8B773E661B310F89325 /* GitProbeFailureStateTests.swift */,
-				A8068A3FE72651D04E13E48A /* GitProbeLineCountsTests.swift */,
-				1ADBC931C815068BD91E9850 /* GitProbePatchTests.swift */,
-				57500F21E5ABB6A723B4235D /* GitProbeTests.swift */,
-				01BAEF1B2238CB51966E7862 /* GitProbeUntrackedDirectoryTests.swift */,
-				5A21D6C55AC8AB861C82B6FE /* HeelerPluginTests.swift */,
-				5B48DF894D26308FA815E656 /* HeelerSSHDirectStreamLocalE2ETests.swift */,
-				10AE622E38561E17538A561C /* HeelerSSHErrorMappingTests.swift */,
-				E70C49925D454207F859F897 /* HeelerSSHHostKeyPolicyTests.swift */,
-				D6F5C337F9BC29D46E48E35E /* HeelerSSHJumpHostGateE2ETests.swift */,
-				F75E8F9733C77314E6D222AC /* HeelerSSHNativeRuntimeTests.swift */,
-				B1AEA55D1F06B12005DEEE5F /* HeelerSSHSessionE2ETests.swift */,
-				7683DF30B1A0E9FA0064AAA2 /* HeelerSSHTransportBehaviorE2ETests.swift */,
-				1264F90327344290A094B378 /* HeelerSSHTransportBehaviorE2ETests+FailureStates.swift */,
-				B3C07C559CE07CF1378BEEA4 /* HeelerSSHTransportBehaviorE2ETests+FilePatch.swift */,
-				1CCEB9B1072B8C63C413A4B0 /* HeelerSSHTransportBehaviorE2ETests+LineCounts.swift */,
-				400DB5B242363C4980CC0E70 /* HeelerSSHTransportBehaviorE2ETests+UntrackedDirectory.swift */,
-				16A6D0F6E54809BDE46AC1AE /* HerdrEventsTests.swift */,
-				CB90BB1A82BAAD178E1258F3 /* HerdrHostPathTests.swift */,
-				CDFC6DF70F79FC87DCC2ECE0 /* HerdrSidebarSnapshotStoreTests.swift */,
-				31F09325DE68693680E5A3BB /* HerdrSocketLocationTests.swift */,
-				A30FA0CFA49274EB428AD3E0 /* HerdrWireTests.swift */,
-				A278A1017B291546679391DE /* HomeCommandTests.swift */,
-				F9D664871CA1A56418C106BC /* HostDraftTests.swift */,
-				DEABDC4E573B0F9EA67F64F1 /* HostListViewTests.swift */,
-				D3A7DD50C003CDD7220D86CE /* HostLiveActivityCoordinatorTests.swift */,
-				67D6865847B4D827038D1AF0 /* HostOnboardingPresentationTests.swift */,
-				4D961656A6D8B4F3964740BD /* HostOnboardingStoreTests.swift */,
-				0443F1688BCEC3474F278889 /* HostStoreTests.swift */,
-				A2FDB99BA76C2379B0590B3B /* HostTelemetryPresentationTests.swift */,
-				5798F31937D6AFB1A857D361 /* HostTerminalOwnershipTests.swift */,
-				C4889F56EFEFCC5004A55B4C /* ImagePreparerTests.swift */,
-				7A8ED9AD5019F303932B0F9C /* ImageStagingE2ETests.swift */,
-				64B0C3E8DD054078EF85AB5A /* ImageStagingTests.swift */,
-				7D8C7ED93EA20FF003EB8ACE /* InputShortcutStripPresentationTests.swift */,
-				F261A0911D08819AFC013F1E /* JSONValueTests.swift */,
-				AACC0F2C9582DE0932380D35 /* KnownHostsStoreTests.swift */,
-				0882D4EC9985979DA989F01B /* LicenseNoticeTests.swift */,
-				126DE4AA09228412D12EE4E6 /* LiveInAnotherWindowPresentationTests.swift */,
-				57F16E07E567548DAD7F2A9A /* MessageJumpControlTests.swift */,
-				C872F1F1C02B1E6609EA94A3 /* NewTerminalStoreTests.swift */,
-				365757614D9876F58A48CEDA /* NotificationConfigFileTests.swift */,
-				A7103745D02C07787E49AC70 /* NotificationEnvelopeTests.swift */,
-				9D55C5296892657D59171DFE /* NotificationKeyMirrorTests.swift */,
-				EB05396E5E55060B5A23621C /* NotificationKeyStoreTests.swift */,
-				15655021A341CBCDD42719A2 /* NotificationPreferencesStoreTests.swift */,
-				943C187E6425414801A4734E /* NotificationPrivacyCopyTests.swift */,
-				078D357A959644457EA59E43 /* NotificationRegistrationCeremonyTests.swift */,
-				297D9D4C1F200A21A2A0AA64 /* NotificationRegistrationFileTests.swift */,
-				B5D958EC1516F09B78E346C6 /* NotificationRelaySettingsTests.swift */,
-				0CCDACE4C07BA8A814AA6829 /* NotificationSessionVectorTests.swift */,
-				702DF66CBA3DE023470DBA1F /* PairingCeremonyE2ETests.swift */,
-				1F0763484EE05424146492C1 /* PairingCeremonyTests.swift */,
-				D419158B027AF5F38B73AD8B /* PairingCodeTests.swift */,
-				D026719294E631141C3A59F9 /* PairingScanStoreTests.swift */,
-				768235F2FBD7790800281BC3 /* PinnedAgentsStoreTests.swift */,
-				151586845D0A1EE54968B536 /* PreflightReportTests.swift */,
-				BEE35062339F9D6B0A9E684B /* PushRegistrationStoreTests.swift */,
-				3801638051F3E5F394CF3FBD /* ReconnectPolicyTests.swift */,
-				3F4858DA258C7032AC64AD52 /* RelayContentStateDecodeTests.swift */,
-				EB6BD88F9C7CE1520C4D961C /* RemoteDirectoryBrowserTests.swift */,
-				45B914D05097A0B0C277102E /* RemoteDirectoryListingTests.swift */,
-				CC27CC486359B99A90601F9C /* RemoteHostEnvironmentTests.swift */,
-				2EE4C8B03B06071B09C6D300 /* RemoteHostPathTests.swift */,
-				4D6E7022FBB1A7A39C88ACA9 /* RenameStoreTests.swift */,
-				1687276C209247FF9FC1534A /* RequestFailurePresentationTests.swift */,
-				13F076778BEA3359D447E78D /* SettingsViewTests.swift */,
-				4829061EC3F8F3D60A252594 /* ShellTerminalStoreTests.swift */,
-				E75D3D1E1411C63AE7360D30 /* SidebarConsoleIntegrationTests.swift */,
-				0F868101495226A8BE768AC9 /* SidebarLayoutVectorTests.swift */,
 				281FC10F8501F05C6D4D3C8D /* SideBySideDiffTests.swift */,
-				48EF1E70193168E3794D6266 /* SkeletonTests.swift */,
-				A5C6340A9A91119C998F64C3 /* SkillFrontmatterTests.swift */,
-				176C059114F4646026196943 /* SkillProbeTests.swift */,
-				9578B0F124B9B77740E8E38F /* SkillsPaneStoreTests.swift */,
-				CDC5FC371E96C4EF1E3F1039 /* SkillSuggestionTriggerTests.swift */,
-				962BDE6D5BFCD443EC3B5FF4 /* SnippetStoreTests.swift */,
-				CC67B000BBBD99D10CB7A30E /* SnippetTests.swift */,
-				9F979754410821940D0C4DEC /* SolvingOrbRendererTests.swift */,
-				A579E1DA3F59AFBC3ECAD69C /* SSHChannelAdmissionTests.swift */,
-				65CFDDFD7A676ECD4EF29BDE /* SSHSourcePolicyTests.swift */,
-				37A3D919A216A921D420F00D /* StagingPhaseBarrierTests.swift */,
-				84DA8573DB6A7EBC95A57F2F /* StartAgentStoreTests.swift */,
-				DA59306306EAEAA6DA78E337 /* TerminalAgentSwitcherTests.swift */,
-				07528112F1EC851708049E85 /* TerminalAttachTests.swift */,
-				79E03FBDF372AA6DB7BC7F62 /* TerminalBackspaceButtonTests.swift */,
-				1E837D3F626BEEEB797F8C92 /* TerminalConnectionPoolTests.swift */,
-				427512344847A84699F819A0 /* TerminalFontSettingsTests.swift */,
-				4C07BE449E30F431C247AF01 /* TerminalFullKeyboardLayoutTests.swift */,
-				05AD61D4FA60884234EA856C /* TerminalInputControllerTests.swift */,
-				5B393A4DA056DD5941212E67 /* TerminalInputTraitsTests.swift */,
-				1B99CB61015DC220A2D9306A /* TerminalKeyModifiersTests.swift */,
-				7CCE32D8F2A1A12B183B3DA5 /* TerminalKeysKeyboardTests.swift */,
-				C0EAAEDF57252FEA74A93C6A /* TerminalListPresentationTests.swift */,
-				D98C291FF5279ECEDF232B5D /* TerminalMessageJumpControllerTests.swift */,
-				8D6490F9D4A3ECF0F9899D1A /* TerminalMouseReportingTests.swift */,
-				C14F97CFBEFA6F0C866CACEF /* TerminalRetentionBudgetTests.swift */,
-				856C56B29DCF048C09AF7C1C /* TerminalStatusDialogTests.swift */,
-				80C3966A26050D88C26229E9 /* TerminalSurfaceOrphanLayerTests.swift */,
-				293D10ABE217DF08F2830638 /* TerminalSurfaceRetentionTests.swift */,
-				921CA559141776BD0F02FDA7 /* TerminalThemeSettingsTests.swift */,
-				3A84F06EC2D4448E5DF72D76 /* TerminalTitleGlyphsTests.swift */,
-				9F11B5986980B4EE7E9760F9 /* TerminalWindowResizeCoalescingTests.swift */,
-				1187933BD5FAA5064BBF856F /* TerminalZoomSettingsTests.swift */,
-				C74CE585C09A319294FB635B /* TransportErrorPresentationTests.swift */,
-				87C2343D5ED9436077682CD1 /* WakeCommandTests.swift */,
-				4AB8C5EA497D1094E86F69C4 /* WeakNetworkE2ETests.swift */,
-				3E28E523060F422EBB981891 /* WeakNetworkE2ETests+Changes.swift */,
-				5BB5AFD4ACED2F245B96C03E /* WindowInteractionTests.swift */,
-				39097FA876A0165AA704BF8B /* WindowsTerminalChannelTests.swift */,
-				17292F6548C42EE456D6A397 /* WorkspaceTerminalPresentationTests.swift */,
-				442A5127B47FF6FF8840B0B9 /* WorktreeDetailStoreTests.swift */,
-				8AC4D9448CE3E0CDBBF8F3C2 /* WorktreeRemovalTests.swift */,
+			);
+			path = Diff;
+			sourceTree = "<group>";
+		};
+		11AC34F8912DA80C6DF2524F /* HeelerTests */ = {
+			isa = PBXGroup;
+			children = (
+				641E622877EE747D0FEF68EB /* App */,
+				EC582263C609A976BF6B72A8 /* Attachments */,
+				B83DE90DC68BCF05D6DA5F83 /* Changes */,
+				3A217B182EF7447EEA8ECEB8 /* Console */,
+				65EC81536BF5A351FD986EAB /* Hosts */,
+				96F952849ED221F16632EBC1 /* LiveActivities */,
+				47017763F332F469F48DF3B1 /* Notifications */,
+				0088302BC930C9E5BB425154 /* Pairing */,
+				8CC4DEC9ED4DAFE33DAAD17A /* Settings */,
+				3EBACD2F6F79AB86AE9E5DF2 /* Skills */,
+				C4D2CE32FE9D7200504D9EA8 /* Snippets */,
 				B62ADE8AB17B60B766C866C1 /* Support */,
+				BECA2136DACBC543AE94FC13 /* Terminal */,
+				198A161D3B4739257D0C70AC /* Transport */,
 			);
 			path = HeelerTests;
 			sourceTree = "<group>";
@@ -1378,12 +1239,85 @@
 			path = plugin;
 			sourceTree = "<group>";
 		};
+		184D8C51EF8F4513BAF15061 /* E2E */ = {
+			isa = PBXGroup;
+			children = (
+				5B48DF894D26308FA815E656 /* HeelerSSHDirectStreamLocalE2ETests.swift */,
+				D6F5C337F9BC29D46E48E35E /* HeelerSSHJumpHostGateE2ETests.swift */,
+				B1AEA55D1F06B12005DEEE5F /* HeelerSSHSessionE2ETests.swift */,
+				1264F90327344290A094B378 /* HeelerSSHTransportBehaviorE2ETests+FailureStates.swift */,
+				B3C07C559CE07CF1378BEEA4 /* HeelerSSHTransportBehaviorE2ETests+FilePatch.swift */,
+				1CCEB9B1072B8C63C413A4B0 /* HeelerSSHTransportBehaviorE2ETests+LineCounts.swift */,
+				400DB5B242363C4980CC0E70 /* HeelerSSHTransportBehaviorE2ETests+UntrackedDirectory.swift */,
+				7683DF30B1A0E9FA0064AAA2 /* HeelerSSHTransportBehaviorE2ETests.swift */,
+				3E28E523060F422EBB981891 /* WeakNetworkE2ETests+Changes.swift */,
+				4AB8C5EA497D1094E86F69C4 /* WeakNetworkE2ETests.swift */,
+			);
+			path = E2E;
+			sourceTree = "<group>";
+		};
+		198A161D3B4739257D0C70AC /* Transport */ = {
+			isa = PBXGroup;
+			children = (
+				82CD048FCA283242015D5C1A /* Credentials */,
+				184D8C51EF8F4513BAF15061 /* E2E */,
+				0730A386714E65CD6675FB30 /* Session */,
+				D27BA222B07B23CB25D6F7E6 /* Wire */,
+			);
+			path = Transport;
+			sourceTree = "<group>";
+		};
 		19B18CBCC288113F74374B8D /* Demo */ = {
 			isa = PBXGroup;
 			children = (
 				7B0A5D6A13F3F940E50EDCFD /* DemoScreenshotMode.swift */,
 			);
 			path = Demo;
+			sourceTree = "<group>";
+		};
+		1C30E64A508D96BD5E623F9F /* Core */ = {
+			isa = PBXGroup;
+			children = (
+				00807A3942817BEE9800534F /* ConsoleStoreTests.swift */,
+				233075006FC2C8907BBFF40F /* GitBranchNameTests.swift */,
+				CDFC6DF70F79FC87DCC2ECE0 /* HerdrSidebarSnapshotStoreTests.swift */,
+				E75D3D1E1411C63AE7360D30 /* SidebarConsoleIntegrationTests.swift */,
+				0F868101495226A8BE768AC9 /* SidebarLayoutVectorTests.swift */,
+			);
+			path = Core;
+			sourceTree = "<group>";
+		};
+		1D909C413D07772BEA9F66CC /* Views */ = {
+			isa = PBXGroup;
+			children = (
+				695171EFF8AE3C1736E77625 /* AgentChangesPresentation.swift */,
+				401B06FA1073EFC5F056E941 /* AgentRowChanges.swift */,
+				5100F5DD911C674B737B0C3C /* ChangesBadge.swift */,
+				FA0C6500E42E81CD914D5B90 /* ChangesCountsViews.swift */,
+				DA1ADF8C0B73AD8E16B630DF /* ChangesReferenceMenus.swift */,
+				5072E68003793434B9C9286C /* ChangesStateViews.swift */,
+				CA62F28156A8CA87234C33BE /* ChangesUntrackedDirectoryRows.swift */,
+				0BD94049BF2E77711F6CA376 /* ChangesView.swift */,
+				144737AC56D07A133F1417F6 /* TideGitPrompt.swift */,
+			);
+			path = Views;
+			sourceTree = "<group>";
+		};
+		1EF5EC5ADD9CFDF566427356 /* Credentials */ = {
+			isa = PBXGroup;
+			children = (
+				E4F4EF125BAB77F0DE121AAB /* DeviceKey.swift */,
+				D24E7FB55E1DF14C8353ABDE /* DeviceKeyStore.swift */,
+				D6F4E5BC2440CFE0FEB3591B /* HeelerSSHHostKeyVerifier.swift */,
+				B4EA32065B4A00D219B301CF /* HostKeyFingerprint.swift */,
+				03E19BDF2824DC34B28A765C /* HostKeyPolicy.swift */,
+				89A4121CF3A5722FE9B3C1E8 /* KnownHostsStore.swift */,
+				316C7C37EA98B14306B428C3 /* RSAKey.swift */,
+				F9807494CCCB18E9C9E43662 /* RSAKeyStore.swift */,
+				55D2BCB4E4038F510852F71C /* SecretStore.swift */,
+				5BA0D80E59E5C49E5F164DB4 /* SSHCredentials.swift */,
+			);
+			path = Credentials;
 			sourceTree = "<group>";
 		};
 		23D5C6183A096C45A39B385E /* Terminal */ = {
@@ -1435,12 +1369,58 @@
 			path = Notifications;
 			sourceTree = "<group>";
 		};
+		27351F07A27A6FF6BE76AF4B /* AgentDetail */ = {
+			isa = PBXGroup;
+			children = (
+				362EF66CE6DA07688C3E5F63 /* AgentComposerStoreTests.swift */,
+				0CBB19433AC9C494DFDC36FE /* AgentDirectInputTests.swift */,
+				FF744C06B0CAE716C1EDFAF4 /* AgentFocusCoordinatorTests.swift */,
+				A5F3C1C292639BE08C0F7A7A /* AgentReferenceInsertionTests.swift */,
+				4A6481A3DABC8178E3FA8EF7 /* AgentSessionUsageTests.swift */,
+				7D8C7ED93EA20FF003EB8ACE /* InputShortcutStripPresentationTests.swift */,
+				57F16E07E567548DAD7F2A9A /* MessageJumpControlTests.swift */,
+			);
+			path = AgentDetail;
+			sourceTree = "<group>";
+		};
 		329587C4695A14FC4B69458E /* Tests */ = {
 			isa = PBXGroup;
 			children = (
 				11AC34F8912DA80C6DF2524F /* HeelerTests */,
 			);
 			path = Tests;
+			sourceTree = "<group>";
+		};
+		3A217B182EF7447EEA8ECEB8 /* Console */ = {
+			isa = PBXGroup;
+			children = (
+				5486FA7C40CABDA9F0191522 /* Actions */,
+				27351F07A27A6FF6BE76AF4B /* AgentDetail */,
+				DF682C79ABE664A8242255F5 /* AgentList */,
+				9375B3BA1DC93F9DD16F7138 /* Attach */,
+				1C30E64A508D96BD5E623F9F /* Core */,
+				C0B284724BDFF6F5A5A55C92 /* Presentation */,
+			);
+			path = Console;
+			sourceTree = "<group>";
+		};
+		3ABA79FBC34D8337A93570D6 /* AgentList */ = {
+			isa = PBXGroup;
+			children = (
+				6803A0055A861DFCA2A67217 /* AgentCardView.swift */,
+				AAE2FC36626CBCBF497706C4 /* AgentRowLayout.swift */,
+				16EE4454BBBF8D354C1360DF /* AgentRowLayoutResolver.swift */,
+				1D360A3ADB8506B9ECC7D059 /* AgentRowLayoutStore.swift */,
+				EAAD80C58EF11BE6B6F1D7F6 /* AgentRowRenderer.swift */,
+				9A430D16838A39772ED0AA73 /* AgentStatusPalette.swift */,
+				996FEB63446D29BFF498378F /* AgentWindowDrag.swift */,
+				76FEA2FB18C10525E4B4F1D8 /* ConsoleListPresentationStore.swift */,
+				056F5FA6BE5B82D9729231A0 /* ConsoleRowSelection.swift */,
+				07A6A8381CE83D1F110DE1EA /* SearchDrawerTuck.swift */,
+				B671CE47EB462C3933AF4283 /* SidebarSearchDrawer.swift */,
+				6137F891C34AE9E7951804F7 /* SolvingOrbView.swift */,
+			);
+			path = AgentList;
 			sourceTree = "<group>";
 		};
 		3B23B646C2F4E9ED10474C54 /* Skills */ = {
@@ -1456,6 +1436,41 @@
 				20F8AC685DA90F638BF187DA /* SkillSuggestionTrigger.swift */,
 			);
 			path = Skills;
+			sourceTree = "<group>";
+		};
+		3EBACD2F6F79AB86AE9E5DF2 /* Skills */ = {
+			isa = PBXGroup;
+			children = (
+				A5C6340A9A91119C998F64C3 /* SkillFrontmatterTests.swift */,
+				176C059114F4646026196943 /* SkillProbeTests.swift */,
+				9578B0F124B9B77740E8E38F /* SkillsPaneStoreTests.swift */,
+				CDC5FC371E96C4EF1E3F1039 /* SkillSuggestionTriggerTests.swift */,
+			);
+			path = Skills;
+			sourceTree = "<group>";
+		};
+		47017763F332F469F48DF3B1 /* Notifications */ = {
+			isa = PBXGroup;
+			children = (
+				0A319930B80D42FB33DC8E42 /* AgentNotificationBannerStoreTests.swift */,
+				9D5CBA3E14F186170A2EF2CA /* AgentNotificationRendererTests.swift */,
+				8F1676B4E6BAB1C28E5596A7 /* AgentNotificationRouterTests.swift */,
+				8B02412C186BA855DFD9379A /* AgentNotificationRoutingTests.swift */,
+				08B2655F8FDE37EAC2615457 /* AgentRouteTests.swift */,
+				DAE64E99236F74704520FFC1 /* AgentSceneDirectoryTests.swift */,
+				365757614D9876F58A48CEDA /* NotificationConfigFileTests.swift */,
+				A7103745D02C07787E49AC70 /* NotificationEnvelopeTests.swift */,
+				9D55C5296892657D59171DFE /* NotificationKeyMirrorTests.swift */,
+				EB05396E5E55060B5A23621C /* NotificationKeyStoreTests.swift */,
+				15655021A341CBCDD42719A2 /* NotificationPreferencesStoreTests.swift */,
+				943C187E6425414801A4734E /* NotificationPrivacyCopyTests.swift */,
+				078D357A959644457EA59E43 /* NotificationRegistrationCeremonyTests.swift */,
+				297D9D4C1F200A21A2A0AA64 /* NotificationRegistrationFileTests.swift */,
+				B5D958EC1516F09B78E346C6 /* NotificationRelaySettingsTests.swift */,
+				0CCDACE4C07BA8A814AA6829 /* NotificationSessionVectorTests.swift */,
+				BEE35062339F9D6B0A9E684B /* PushRegistrationStoreTests.swift */,
+			);
+			path = Notifications;
 			sourceTree = "<group>";
 		};
 		4892D7AF177E633F713692C3 /* Hosts */ = {
@@ -1478,6 +1493,23 @@
 				96A41E40939438986DE30402 /* TransportConnector.swift */,
 			);
 			path = Hosts;
+			sourceTree = "<group>";
+		};
+		4D19492217153EA637284905 /* Model */ = {
+			isa = PBXGroup;
+			children = (
+				C4A0995C19A8B83E8145D95D /* ChangesFreshness.swift */,
+				70EB6C147704B87ED1E31263 /* ChangesReference.swift */,
+				357500E72F4404B7E6C5DE52 /* ChangesStore+AutoRefresh.swift */,
+				153C35138F25F70F35B2E1A0 /* ChangesStore+FileDiff.swift */,
+				5F865EED191F0D95F26025CD /* ChangesStore+References.swift */,
+				53B06E81D67090D3CB62F576 /* ChangesStore.swift */,
+				1307E3AC0A258284A1DA4EE8 /* CheckoutChanges+Limits.swift */,
+				CD163326F33D84419346620D /* CheckoutChanges.swift */,
+				C8C3B1F51F6106B2D243B545 /* UntrackedDirectoryExpansions.swift */,
+				7859F47BE902D8B547E59220 /* UntrackedDirectoryListing.swift */,
+			);
+			path = Model;
 			sourceTree = "<group>";
 		};
 		51598C0099D9486E12AE8C80 /* Heeler */ = {
@@ -1514,33 +1546,46 @@
 		53D533A9CEE332AAD8C82C63 /* Changes */ = {
 			isa = PBXGroup;
 			children = (
-				695171EFF8AE3C1736E77625 /* AgentChangesPresentation.swift */,
-				401B06FA1073EFC5F056E941 /* AgentRowChanges.swift */,
-				5100F5DD911C674B737B0C3C /* ChangesBadge.swift */,
-				FA0C6500E42E81CD914D5B90 /* ChangesCountsViews.swift */,
-				C4A0995C19A8B83E8145D95D /* ChangesFreshness.swift */,
-				70EB6C147704B87ED1E31263 /* ChangesReference.swift */,
-				DA1ADF8C0B73AD8E16B630DF /* ChangesReferenceMenus.swift */,
-				5072E68003793434B9C9286C /* ChangesStateViews.swift */,
-				53B06E81D67090D3CB62F576 /* ChangesStore.swift */,
-				357500E72F4404B7E6C5DE52 /* ChangesStore+AutoRefresh.swift */,
-				153C35138F25F70F35B2E1A0 /* ChangesStore+FileDiff.swift */,
-				5F865EED191F0D95F26025CD /* ChangesStore+References.swift */,
-				CA62F28156A8CA87234C33BE /* ChangesUntrackedDirectoryRows.swift */,
-				0BD94049BF2E77711F6CA376 /* ChangesView.swift */,
-				CD163326F33D84419346620D /* CheckoutChanges.swift */,
-				1307E3AC0A258284A1DA4EE8 /* CheckoutChanges+Limits.swift */,
-				90A2EE01217CF818AEDED7DD /* DiffLayout.swift */,
-				4E1A61E71692A04A0B75F4FB /* DiffLineViews.swift */,
-				30E56DB306F9C1F8C537EF3D /* DiffPalette.swift */,
-				A5F62E90EAED7633395E7D78 /* DiffWordChanges.swift */,
-				D10D52510AEF298FEB5C27ED /* FileDiffListChangeNotice.swift */,
-				368590C90A04F41084291B8C /* FileDiffSideBySideRow.swift */,
-				2ACCB4440890C2D2CE8AC6E4 /* FileDiffStore.swift */,
-				C23C88AFF1D51D19671636D2 /* FileDiffView.swift */,
-				8FBC55990980760477B0D749 /* FilePatch.swift */,
+				711EF24A63074D370A4A3E37 /* Diff */,
+				608327BE3459786F2A0E4859 /* GitProbe */,
+				4D19492217153EA637284905 /* Model */,
+				1D909C413D07772BEA9F66CC /* Views */,
+			);
+			path = Changes;
+			sourceTree = "<group>";
+		};
+		5486FA7C40CABDA9F0191522 /* Actions */ = {
+			isa = PBXGroup;
+			children = (
+				414B652A16576BEDEE9AE000 /* ClosePaneStoreTests.swift */,
+				C872F1F1C02B1E6609EA94A3 /* NewTerminalStoreTests.swift */,
+				EB6BD88F9C7CE1520C4D961C /* RemoteDirectoryBrowserTests.swift */,
+				45B914D05097A0B0C277102E /* RemoteDirectoryListingTests.swift */,
+				4D6E7022FBB1A7A39C88ACA9 /* RenameStoreTests.swift */,
+				84DA8573DB6A7EBC95A57F2F /* StartAgentStoreTests.swift */,
+				442A5127B47FF6FF8840B0B9 /* WorktreeDetailStoreTests.swift */,
+				8AC4D9448CE3E0CDBBF8F3C2 /* WorktreeRemovalTests.swift */,
+			);
+			path = Actions;
+			sourceTree = "<group>";
+		};
+		5880878B95ED812C768FF824 /* Console */ = {
+			isa = PBXGroup;
+			children = (
+				7803BFC35E8D7607B0CF3254 /* Actions */,
+				D1E1481C195FB2D31C34A92E /* AgentDetail */,
+				3ABA79FBC34D8337A93570D6 /* AgentList */,
+				D451832E1027A3E8E2D2091D /* Attach */,
+				7EC238D677B0D5719030D9BE /* Core */,
+				A9B6F50663EB26AE7FED5939 /* Presentation */,
+			);
+			path = Console;
+			sourceTree = "<group>";
+		};
+		608327BE3459786F2A0E4859 /* GitProbe */ = {
+			isa = PBXGroup;
+			children = (
 				8272EA1E44B8FB8DBC452457 /* GitExecGate.swift */,
-				1FA71E0A5B0916940EDA4A52 /* GitProbe.swift */,
 				4A4E53E3D3855055D7DF04AA /* GitProbe+Changes.swift */,
 				C17016197F052B8BC51732FA /* GitProbe+Failures.swift */,
 				C6762413D42607606CC99026 /* GitProbe+Numstat.swift */,
@@ -1549,103 +1594,9 @@
 				AAF04F39D24A14981DA0D24B /* GitProbe+Status.swift */,
 				823B6F199C67B0FB96B59893 /* GitProbe+UntrackedDirectory.swift */,
 				070BC48D21ADD93FEBD05C66 /* GitProbe+Version.swift */,
-				9F6BFE3BA5E8872CF291E4A6 /* SideBySideDiff.swift */,
-				144737AC56D07A133F1417F6 /* TideGitPrompt.swift */,
-				C8C3B1F51F6106B2D243B545 /* UntrackedDirectoryExpansions.swift */,
-				7859F47BE902D8B547E59220 /* UntrackedDirectoryListing.swift */,
+				1FA71E0A5B0916940EDA4A52 /* GitProbe.swift */,
 			);
-			path = Changes;
-			sourceTree = "<group>";
-		};
-		5880878B95ED812C768FF824 /* Console */ = {
-			isa = PBXGroup;
-			children = (
-				527A0944EDF47AC0D14E3B71 /* AgentActionMenuContent.swift */,
-				36B41E884E430DCF9BE26B91 /* AgentArgumentsField.swift */,
-				50F8ED10B8A8A33D307789E6 /* AgentAttachStore.swift */,
-				6803A0055A861DFCA2A67217 /* AgentCardView.swift */,
-				276B4E744F8A3BF386189D8A /* AgentComposerStore.swift */,
-				B52407E936051CF1EF746647 /* AgentComposerView.swift */,
-				6056108BDA8023BCEC2D7AA7 /* AgentControlKeyboard.swift */,
-				E0CF924A5A56449015AB3AAE /* AgentDetailHeader.swift */,
-				C1AA33CB009DE705AC691967 /* AgentDetailStatusChrome.swift */,
-				733AB85D0EBE3F90487289EA /* AgentDetailView.swift */,
-				E7F93F9925E94FF2C2B0254B /* AgentDirectInputChrome.swift */,
-				EAF7CDC80C0B17DEDB5F55A8 /* AgentDirectInputPresentation.swift */,
-				370A6461E16FB281B88126B4 /* AgentFocusCoordinator.swift */,
-				4692E780178FDFA1CF9537B1 /* AgentName.swift */,
-				AAE2FC36626CBCBF497706C4 /* AgentRowLayout.swift */,
-				16EE4454BBBF8D354C1360DF /* AgentRowLayoutResolver.swift */,
-				1D360A3ADB8506B9ECC7D059 /* AgentRowLayoutStore.swift */,
-				EAAD80C58EF11BE6B6F1D7F6 /* AgentRowRenderer.swift */,
-				B3A0D34CD58BD9C168178A23 /* AgentSessionConfig.swift */,
-				975930A08C678FD7A8551B07 /* AgentSessionUsage.swift */,
-				8351C76E39718F8E22210B8F /* AgentSessionUsageStore.swift */,
-				9A430D16838A39772ED0AA73 /* AgentStatusPalette.swift */,
-				ACE3FB96A86B3835C9168B5D /* AgentTerminalCache.swift */,
-				F234ED041A4A2835A59A7510 /* AgentTerminalView.swift */,
-				029887EC83335A8AED8C8ABC /* AgentUsageStrip.swift */,
-				996FEB63446D29BFF498378F /* AgentWindowDrag.swift */,
-				5870640477FDEB252DEE80B7 /* AttachLinkIndex.swift */,
-				FBE2F11B705B68BB1FBE993D /* AttachRestorationTrace.swift */,
-				F07A0F64626D74A8EC9A1FE2 /* AttachTerminalStore.swift */,
-				1D46328CE795C513FE11AD04 /* ClosePaneStore.swift */,
-				D663C74D9F4453BB34CA7A36 /* ComposerDrop.swift */,
-				6D83F0739372AE699009E238 /* ConsoleAgent.swift */,
-				0CD8A096E577BF34431CFF3D /* ConsoleCommandAvailability.swift */,
-				2F6451A20326DC01EDBFE50D /* ConsoleCommandRegistry.swift */,
-				5E8A1BCBBB2322E297472810 /* ConsoleCommands.swift */,
-				0014CA92DE868782F085801C /* ConsoleEmptyDetailPresentation.swift */,
-				0735F123FB93D94251790AEE /* ConsoleHostIssueRow.swift */,
-				C85214981DECFA178F08F06F /* ConsoleHostSectionHeaderPresentation.swift */,
-				530D32C2D59D0DD128053804 /* ConsoleHostStatusPresentation.swift */,
-				76FEA2FB18C10525E4B4F1D8 /* ConsoleListPresentationStore.swift */,
-				056F5FA6BE5B82D9729231A0 /* ConsoleRowSelection.swift */,
-				13300392C48361465F32D1C9 /* ConsoleSheetPresentation.swift */,
-				794BADD20F0A9DF42D4916C0 /* ConsoleSplitPresentation.swift */,
-				A14FB8560976CE777FB5A105 /* ConsoleStore.swift */,
-				3EC9CE7DCD296C9AD913C5E2 /* ConsoleTabBarBridge.swift */,
-				87812D6B917D5A3180ED65BC /* ConsoleTerminal.swift */,
-				C74A32020C9520EB5629B071 /* ConsoleView.swift */,
-				6A0E438CAFD221387D974C00 /* DetailCrossfade.swift */,
-				4D3494B1280AF198398C5AA4 /* EdgeDockLift.swift */,
-				2D6996CA1550E32EE6AC3669 /* GitBranchName.swift */,
-				2086C471788D2E7193FA9CBE /* HeelerPluginStatusStore.swift */,
-				9517F69576219D0D12778081 /* HerdrSidebarSnapshotStore.swift */,
-				39FDAE57C6482EB8A38B46FA /* HostConnectionDetailView.swift */,
-				88E1434C9C39A6419A3A0D79 /* HostConsoleProjection.swift */,
-				6CAC72199BF308E484F37439 /* HostTelemetryPresentation.swift */,
-				5A001C1028C859D6281E1642 /* InputShortcutStripPresentation.swift */,
-				D46DEE9ECECAF179DB591F32 /* InteractivePopGesture.swift */,
-				DE495B3E9477AF03F551A350 /* LiveInAnotherWindowPresentation.swift */,
-				17631B548FA0C56DD5318D7A /* MessageJumpControl.swift */,
-				ADA42EBE95B7E6452127AD5C /* NewTerminalStore.swift */,
-				6CA18FC9DB67FF92D19A1C29 /* NewTerminalView.swift */,
-				B2437B1D6B97638031514C0F /* PinnedAgentsStore.swift */,
-				C7BD377C8BB7AA8205DD8AFC /* RecentWorkspaceStore.swift */,
-				F0D5F47AF6EF0F3C7F789894 /* RemoteDirectoryBrowser.swift */,
-				0CF5CC35768C765BC278C61E /* RemoteDirectoryBrowserView.swift */,
-				C82C6169E59B0000AA3FF5CC /* RenameSheetView.swift */,
-				381B00805D3CDEEE94DAE35B /* RenameStore.swift */,
-				07A6A8381CE83D1F110DE1EA /* SearchDrawerTuck.swift */,
-				175D872736F56BE7D98A5A40 /* ShellTerminalStore.swift */,
-				819E36D9E9AE398B986ECACC /* ShellTerminalView.swift */,
-				B671CE47EB462C3933AF4283 /* SidebarSearchDrawer.swift */,
-				6137F891C34AE9E7951804F7 /* SolvingOrbView.swift */,
-				B24EF5EA39899292A1907226 /* StartAgentStore.swift */,
-				CC2E07D2395573D9EF9DE8B9 /* StartAgentView.swift */,
-				58A1E19B4FC5774FEC1AFD71 /* TerminalConnectionPool.swift */,
-				B65B8AFEAFCE218D871E3F8F /* TerminalListPresentation.swift */,
-				E9F2E0AFE933B0CC1F932006 /* TerminalListView.swift */,
-				8ED55B6D7C29BC534BC116FE /* TerminalRetentionBudget.swift */,
-				0DAC3DCDEF81B14A2019DDBE /* TerminalStatusDialog.swift */,
-				39AB9600ADA84D3C0E461B8C /* WorkspaceTerminalDetailView.swift */,
-				41234EB3A4D26FF87A07F9D3 /* WorkspaceTerminalDrawer.swift */,
-				0123607D5AA9F2DD3E26902A /* WorktreeDetailStore.swift */,
-				669A53C020B39F9DFAFE005E /* WorktreeDetailView.swift */,
-				D71AF3340B0AA8C5F33EF4B7 /* WorktreeRemoval.swift */,
-			);
-			path = Console;
+			path = GitProbe;
 			sourceTree = "<group>";
 		};
 		615BBEAAA95BF5A909D55F8B /* Products */ = {
@@ -1670,6 +1621,52 @@
 			path = LiveActivities;
 			sourceTree = "<group>";
 		};
+		641E622877EE747D0FEF68EB /* App */ = {
+			isa = PBXGroup;
+			children = (
+				CFB39D40748D247CC747A83D /* AppActivityCoordinatorTests.swift */,
+				0B248F9372687FDBE3AD24A1 /* AppForegroundRecoveryTests.swift */,
+				E9F961651EBA7FE1BEE00647 /* AppModelActivityDriverTests.swift */,
+				BEFE51A74497E9691DBD8D7D /* DemoScreenshotModeTests.swift */,
+				48EF1E70193168E3794D6266 /* SkeletonTests.swift */,
+				5BB5AFD4ACED2F245B96C03E /* WindowInteractionTests.swift */,
+			);
+			path = App;
+			sourceTree = "<group>";
+		};
+		65EC81536BF5A351FD986EAB /* Hosts */ = {
+			isa = PBXGroup;
+			children = (
+				5A21D6C55AC8AB861C82B6FE /* HeelerPluginTests.swift */,
+				A278A1017B291546679391DE /* HomeCommandTests.swift */,
+				F9D664871CA1A56418C106BC /* HostDraftTests.swift */,
+				DEABDC4E573B0F9EA67F64F1 /* HostListViewTests.swift */,
+				67D6865847B4D827038D1AF0 /* HostOnboardingPresentationTests.swift */,
+				4D961656A6D8B4F3964740BD /* HostOnboardingStoreTests.swift */,
+				0443F1688BCEC3474F278889 /* HostStoreTests.swift */,
+				151586845D0A1EE54968B536 /* PreflightReportTests.swift */,
+				87C2343D5ED9436077682CD1 /* WakeCommandTests.swift */,
+			);
+			path = Hosts;
+			sourceTree = "<group>";
+		};
+		711EF24A63074D370A4A3E37 /* Diff */ = {
+			isa = PBXGroup;
+			children = (
+				90A2EE01217CF818AEDED7DD /* DiffLayout.swift */,
+				4E1A61E71692A04A0B75F4FB /* DiffLineViews.swift */,
+				30E56DB306F9C1F8C537EF3D /* DiffPalette.swift */,
+				A5F62E90EAED7633395E7D78 /* DiffWordChanges.swift */,
+				D10D52510AEF298FEB5C27ED /* FileDiffListChangeNotice.swift */,
+				368590C90A04F41084291B8C /* FileDiffSideBySideRow.swift */,
+				2ACCB4440890C2D2CE8AC6E4 /* FileDiffStore.swift */,
+				C23C88AFF1D51D19671636D2 /* FileDiffView.swift */,
+				8FBC55990980760477B0D749 /* FilePatch.swift */,
+				9F6BFE3BA5E8872CF291E4A6 /* SideBySideDiff.swift */,
+			);
+			path = Diff;
+			sourceTree = "<group>";
+		};
 		74B0A9E23DA07292CAF15564 /* HeelerActivityCore */ = {
 			isa = PBXGroup;
 			children = (
@@ -1681,6 +1678,19 @@
 			path = HeelerActivityCore;
 			sourceTree = "<group>";
 		};
+		7636B8E0D09509D6FD890083 /* GitProbe */ = {
+			isa = PBXGroup;
+			children = (
+				C95D54E57FAA5D28C8899229 /* ChangesGitExecGateTests.swift */,
+				F005A8B773E661B310F89325 /* GitProbeFailureStateTests.swift */,
+				A8068A3FE72651D04E13E48A /* GitProbeLineCountsTests.swift */,
+				1ADBC931C815068BD91E9850 /* GitProbePatchTests.swift */,
+				57500F21E5ABB6A723B4235D /* GitProbeTests.swift */,
+				01BAEF1B2238CB51966E7862 /* GitProbeUntrackedDirectoryTests.swift */,
+			);
+			path = GitProbe;
+			sourceTree = "<group>";
+		};
 		767FC01958BC8BD821273A6E /* Images */ = {
 			isa = PBXGroup;
 			children = (
@@ -1688,6 +1698,26 @@
 				1A3BD235B5209892137FCAF9 /* PhotosPickerImageSelection.swift */,
 			);
 			path = Images;
+			sourceTree = "<group>";
+		};
+		7803BFC35E8D7607B0CF3254 /* Actions */ = {
+			isa = PBXGroup;
+			children = (
+				36B41E884E430DCF9BE26B91 /* AgentArgumentsField.swift */,
+				1D46328CE795C513FE11AD04 /* ClosePaneStore.swift */,
+				ADA42EBE95B7E6452127AD5C /* NewTerminalStore.swift */,
+				6CA18FC9DB67FF92D19A1C29 /* NewTerminalView.swift */,
+				F0D5F47AF6EF0F3C7F789894 /* RemoteDirectoryBrowser.swift */,
+				0CF5CC35768C765BC278C61E /* RemoteDirectoryBrowserView.swift */,
+				C82C6169E59B0000AA3FF5CC /* RenameSheetView.swift */,
+				381B00805D3CDEEE94DAE35B /* RenameStore.swift */,
+				B24EF5EA39899292A1907226 /* StartAgentStore.swift */,
+				CC2E07D2395573D9EF9DE8B9 /* StartAgentView.swift */,
+				0123607D5AA9F2DD3E26902A /* WorktreeDetailStore.swift */,
+				669A53C020B39F9DFAFE005E /* WorktreeDetailView.swift */,
+				D71AF3340B0AA8C5F33EF4B7 /* WorktreeRemoval.swift */,
+			);
+			path = Actions;
 			sourceTree = "<group>";
 		};
 		7A08B9DEC86D2A9EA051704C /* Sources */ = {
@@ -1700,6 +1730,25 @@
 				05DC6D554803BA85DEE09121 /* HeelerWidgets */,
 			);
 			path = Sources;
+			sourceTree = "<group>";
+		};
+		7EC238D677B0D5719030D9BE /* Core */ = {
+			isa = PBXGroup;
+			children = (
+				4692E780178FDFA1CF9537B1 /* AgentName.swift */,
+				B3A0D34CD58BD9C168178A23 /* AgentSessionConfig.swift */,
+				6D83F0739372AE699009E238 /* ConsoleAgent.swift */,
+				A14FB8560976CE777FB5A105 /* ConsoleStore.swift */,
+				87812D6B917D5A3180ED65BC /* ConsoleTerminal.swift */,
+				C74A32020C9520EB5629B071 /* ConsoleView.swift */,
+				2D6996CA1550E32EE6AC3669 /* GitBranchName.swift */,
+				2086C471788D2E7193FA9CBE /* HeelerPluginStatusStore.swift */,
+				9517F69576219D0D12778081 /* HerdrSidebarSnapshotStore.swift */,
+				88E1434C9C39A6419A3A0D79 /* HostConsoleProjection.swift */,
+				B2437B1D6B97638031514C0F /* PinnedAgentsStore.swift */,
+				C7BD377C8BB7AA8205DD8AFC /* RecentWorkspaceStore.swift */,
+			);
+			path = Core;
 			sourceTree = "<group>";
 		};
 		80BAAF0BFB8E96E9532F0F06 /* Packages */ = {
@@ -1723,6 +1772,17 @@
 			path = "test-vectors";
 			sourceTree = "<group>";
 		};
+		82CD048FCA283242015D5C1A /* Credentials */ = {
+			isa = PBXGroup;
+			children = (
+				7FCA00B5F2A05A599D74FCCE /* DeviceKeyStoreTests.swift */,
+				016BA41A48C6D6CCCEB10A47 /* DeviceKeyTests.swift */,
+				E70C49925D454207F859F897 /* HeelerSSHHostKeyPolicyTests.swift */,
+				AACC0F2C9582DE0932380D35 /* KnownHostsStoreTests.swift */,
+			);
+			path = Credentials;
+			sourceTree = "<group>";
+		};
 		8993721F91CDBE79CE1A76F1 /* Fonts */ = {
 			isa = PBXGroup;
 			children = (
@@ -1732,6 +1792,45 @@
 				ED83CC7F1D133006430FD357 /* JetBrainsMono-Regular.ttf */,
 			);
 			path = Fonts;
+			sourceTree = "<group>";
+		};
+		8CC4DEC9ED4DAFE33DAAD17A /* Settings */ = {
+			isa = PBXGroup;
+			children = (
+				D588CA22544907E638437FEA /* AgentInputModeSettingsTests.swift */,
+				884AFF5E583F527547B61F95 /* AgentLayoutTokensEditingTests.swift */,
+				339D4420C252520C745B20FA /* AgentListFieldsEditorTests.swift */,
+				58E018A4C6816BAEEACB96FA /* AgentListFieldsPreviewTests.swift */,
+				12CB6AC68294D97226EBF857 /* AppAppearanceSettingsTests.swift */,
+				F7C4030E0C3CCF493C11B0DE /* DiffLayoutSettingsTests.swift */,
+				D8B3366BC1B0D37A0C4EE525 /* EdgeDockSettingsTests.swift */,
+				0882D4EC9985979DA989F01B /* LicenseNoticeTests.swift */,
+				13F076778BEA3359D447E78D /* SettingsViewTests.swift */,
+				427512344847A84699F819A0 /* TerminalFontSettingsTests.swift */,
+				921CA559141776BD0F02FDA7 /* TerminalThemeSettingsTests.swift */,
+				1187933BD5FAA5064BBF856F /* TerminalZoomSettingsTests.swift */,
+			);
+			path = Settings;
+			sourceTree = "<group>";
+		};
+		9375B3BA1DC93F9DD16F7138 /* Attach */ = {
+			isa = PBXGroup;
+			children = (
+				E9B93EC423746B334EF06419 /* AgentSurfaceReplacementTests.swift */,
+				591775602B1028102AE578BC /* AgentTerminalCacheTests.swift */,
+				D6BD5F61844F525B628AB358 /* AttachRestorationTraceTests.swift */,
+				8C5A562F5A01AE08691B8479 /* AttachTerminalStoreTests.swift */,
+				AE9AF5C6F7066900959E7E10 /* AttachUserMessageIndexTests.swift */,
+				D67C65FCE91D863F4028B886 /* ConsoleTerminalInventoryTests.swift */,
+				5798F31937D6AFB1A857D361 /* HostTerminalOwnershipTests.swift */,
+				4829061EC3F8F3D60A252594 /* ShellTerminalStoreTests.swift */,
+				1E837D3F626BEEEB797F8C92 /* TerminalConnectionPoolTests.swift */,
+				C0EAAEDF57252FEA74A93C6A /* TerminalListPresentationTests.swift */,
+				C14F97CFBEFA6F0C866CACEF /* TerminalRetentionBudgetTests.swift */,
+				856C56B29DCF048C09AF7C1C /* TerminalStatusDialogTests.swift */,
+				17292F6548C42EE456D6A397 /* WorkspaceTerminalPresentationTests.swift */,
+			);
+			path = Attach;
 			sourceTree = "<group>";
 		};
 		96CABFDCBEF9852C4122F35E /* Support */ = {
@@ -1749,6 +1848,20 @@
 			path = Support;
 			sourceTree = "<group>";
 		};
+		96F952849ED221F16632EBC1 /* LiveActivities */ = {
+			isa = PBXGroup;
+			children = (
+				A8CFADE255E1F943BC2DCED5 /* AgentActivityContentBuilderTests.swift */,
+				519305F6554977DB6C5E93F2 /* AgentActivityContentStateTests.swift */,
+				F7E3DCBFDF3ED4A63CBC1B3C /* AgentActivityEnvelopeTests.swift */,
+				3A62B60BB8431BE061FAA21B /* AgentActivityLinkTests.swift */,
+				B39CBCF8D249D054DC71463E /* AgentActivityPresentationTests.swift */,
+				D3A7DD50C003CDD7220D86CE /* HostLiveActivityCoordinatorTests.swift */,
+				3F4858DA258C7032AC64AD52 /* RelayContentStateDecodeTests.swift */,
+			);
+			path = LiveActivities;
+			sourceTree = "<group>";
+		};
 		9DC050CE93D146F1A1D9676B /* Resources */ = {
 			isa = PBXGroup;
 			children = (
@@ -1758,40 +1871,83 @@
 			path = Resources;
 			sourceTree = "<group>";
 		};
-		ACBCD8A7C7BA02C7C313A5AA /* Transport */ = {
+		A98F39220C38DF4BF55AD50B /* Wire */ = {
 			isa = PBXGroup;
 			children = (
 				3A383F050585E92B29A100E2 /* AgentModelProbe.swift */,
-				C25E1DC34365B2E2FA6C5AA8 /* AsyncDeadline.swift */,
-				69F59F6B4A3BBCD40FDCC59E /* BootstrappedExecChannel.swift */,
-				E4F4EF125BAB77F0DE121AAB /* DeviceKey.swift */,
-				D24E7FB55E1DF14C8353ABDE /* DeviceKeyStore.swift */,
-				7625958E48639DCE4F5A8391 /* EventsSession.swift */,
 				11E0EA7996F618E85BF3B988 /* HeelerPluginInstallation.swift */,
-				D6F4E5BC2440CFE0FEB3591B /* HeelerSSHHostKeyVerifier.swift */,
-				FE62169C67E1ED1082DB98B9 /* HeelerSSHTransport.swift */,
 				764EB7D298185F64BA26C8B2 /* HerdrEvents.swift */,
 				9C7D28071688F3A69201EEE7 /* HerdrHostPath.swift */,
 				9CFA2284DB622A6EB63D2F85 /* HerdrWire.swift */,
-				B4EA32065B4A00D219B301CF /* HostKeyFingerprint.swift */,
-				03E19BDF2824DC34B28A765C /* HostKeyPolicy.swift */,
 				60A3266F97C243598703DB0A /* JSONValue.swift */,
-				89A4121CF3A5722FE9B3C1E8 /* KnownHostsStore.swift */,
 				4A1CFC40038FAF47FAE74CC2 /* RemoteHostEnvironment.swift */,
-				316C7C37EA98B14306B428C3 /* RSAKey.swift */,
-				F9807494CCCB18E9C9E43662 /* RSAKeyStore.swift */,
-				55D2BCB4E4038F510852F71C /* SecretStore.swift */,
+			);
+			path = Wire;
+			sourceTree = "<group>";
+		};
+		A9B6F50663EB26AE7FED5939 /* Presentation */ = {
+			isa = PBXGroup;
+			children = (
+				0CD8A096E577BF34431CFF3D /* ConsoleCommandAvailability.swift */,
+				2F6451A20326DC01EDBFE50D /* ConsoleCommandRegistry.swift */,
+				5E8A1BCBBB2322E297472810 /* ConsoleCommands.swift */,
+				0014CA92DE868782F085801C /* ConsoleEmptyDetailPresentation.swift */,
+				0735F123FB93D94251790AEE /* ConsoleHostIssueRow.swift */,
+				C85214981DECFA178F08F06F /* ConsoleHostSectionHeaderPresentation.swift */,
+				530D32C2D59D0DD128053804 /* ConsoleHostStatusPresentation.swift */,
+				13300392C48361465F32D1C9 /* ConsoleSheetPresentation.swift */,
+				794BADD20F0A9DF42D4916C0 /* ConsoleSplitPresentation.swift */,
+				3EC9CE7DCD296C9AD913C5E2 /* ConsoleTabBarBridge.swift */,
+				6A0E438CAFD221387D974C00 /* DetailCrossfade.swift */,
+				4D3494B1280AF198398C5AA4 /* EdgeDockLift.swift */,
+				39FDAE57C6482EB8A38B46FA /* HostConnectionDetailView.swift */,
+				6CAC72199BF308E484F37439 /* HostTelemetryPresentation.swift */,
+				D46DEE9ECECAF179DB591F32 /* InteractivePopGesture.swift */,
+				DE495B3E9477AF03F551A350 /* LiveInAnotherWindowPresentation.swift */,
+			);
+			path = Presentation;
+			sourceTree = "<group>";
+		};
+		ACBCD8A7C7BA02C7C313A5AA /* Transport */ = {
+			isa = PBXGroup;
+			children = (
+				C25E1DC34365B2E2FA6C5AA8 /* AsyncDeadline.swift */,
+				69F59F6B4A3BBCD40FDCC59E /* BootstrappedExecChannel.swift */,
+				7625958E48639DCE4F5A8391 /* EventsSession.swift */,
+				FE62169C67E1ED1082DB98B9 /* HeelerSSHTransport.swift */,
 				A058322630CB1827F69DBF53 /* SharedAsyncOperation.swift */,
 				86642A7BA9C1F1E3456D64E3 /* SSHChannelAdmission.swift */,
-				5BA0D80E59E5C49E5F164DB4 /* SSHCredentials.swift */,
 				D43AE8B2A62473EBA9EA090E /* SSHTransportSettings.swift */,
 				AB48C946E14722E93FAAA410 /* TerminalAttach.swift */,
 				DD17BB4EEFBB38DECB6765BF /* Transport.swift */,
 				8133B7654CEFC5533DCDCC5A /* TransportError+Presentation.swift */,
 				4E2DA4B6414E0BC627326AE1 /* WindowsTerminalChannel.swift */,
+				1EF5EC5ADD9CFDF566427356 /* Credentials */,
 				EF8998AE7ED8477BE97A2919 /* Generated */,
+				A98F39220C38DF4BF55AD50B /* Wire */,
 			);
 			path = Transport;
+			sourceTree = "<group>";
+		};
+		B52913095A793444CD1F37A7 /* Overview */ = {
+			isa = PBXGroup;
+			children = (
+				84CC93E620D5254CA5F78142 /* ChangesAutoRefreshTests.swift */,
+				637FE4ECC32F7832D736B4B4 /* ChangesBadgeTests.swift */,
+				9D52F3F413A577A7598C79CE /* ChangesFailureViewTests.swift */,
+				2905384D9D07E0D9AAA247B2 /* ChangesFieldHostE2ETests.swift */,
+				0081CF87748BCA49AA6AA0A2 /* ChangesFreshnessTests.swift */,
+				4C8B9FEF2650D7531C179D84 /* ChangesReferenceScrollMeasurementTests.swift */,
+				9D52C938A9D232CF78A21B91 /* ChangesReferenceTests.swift */,
+				A85BEEEB7C05665A86483C54 /* ChangesReferenceViewTests.swift */,
+				BB1F4711A688E588FEC33628 /* ChangesStoreFailureStateTests.swift */,
+				700B391A94138D2BA001EF15 /* ChangesStoreLineCountsTests.swift */,
+				B8CED98B7391322645A4073D /* ChangesStoreTests.swift */,
+				E7DCACA2FB4440071032D467 /* ChangesUntrackedDirectoryTests.swift */,
+				0381E017F0669FCFD5D64A74 /* ChangesViewTests.swift */,
+				3413A0AA0CA38E695DAA75C6 /* FilePatchTransportSeamTests.swift */,
+			);
+			path = Overview;
 			sourceTree = "<group>";
 		};
 		B62ADE8AB17B60B766C866C1 /* Support */ = {
@@ -1827,6 +1983,16 @@
 			path = Support;
 			sourceTree = "<group>";
 		};
+		B83DE90DC68BCF05D6DA5F83 /* Changes */ = {
+			isa = PBXGroup;
+			children = (
+				0920E1B03685E033E5DAE3B9 /* Diff */,
+				7636B8E0D09509D6FD890083 /* GitProbe */,
+				B52913095A793444CD1F37A7 /* Overview */,
+			);
+			path = Changes;
+			sourceTree = "<group>";
+		};
 		BB42FDF9C83E2413627BFF62 /* Pairing */ = {
 			isa = PBXGroup;
 			children = (
@@ -1838,6 +2004,53 @@
 				88062AE11DDF93EB77A63D6B /* SSHPairingConnector.swift */,
 			);
 			path = Pairing;
+			sourceTree = "<group>";
+		};
+		BECA2136DACBC543AE94FC13 /* Terminal */ = {
+			isa = PBXGroup;
+			children = (
+				DA59306306EAEAA6DA78E337 /* TerminalAgentSwitcherTests.swift */,
+				79E03FBDF372AA6DB7BC7F62 /* TerminalBackspaceButtonTests.swift */,
+				4C07BE449E30F431C247AF01 /* TerminalFullKeyboardLayoutTests.swift */,
+				05AD61D4FA60884234EA856C /* TerminalInputControllerTests.swift */,
+				5B393A4DA056DD5941212E67 /* TerminalInputTraitsTests.swift */,
+				1B99CB61015DC220A2D9306A /* TerminalKeyModifiersTests.swift */,
+				7CCE32D8F2A1A12B183B3DA5 /* TerminalKeysKeyboardTests.swift */,
+				D98C291FF5279ECEDF232B5D /* TerminalMessageJumpControllerTests.swift */,
+				8D6490F9D4A3ECF0F9899D1A /* TerminalMouseReportingTests.swift */,
+				80C3966A26050D88C26229E9 /* TerminalSurfaceOrphanLayerTests.swift */,
+				293D10ABE217DF08F2830638 /* TerminalSurfaceRetentionTests.swift */,
+				3A84F06EC2D4448E5DF72D76 /* TerminalTitleGlyphsTests.swift */,
+				9F11B5986980B4EE7E9760F9 /* TerminalWindowResizeCoalescingTests.swift */,
+			);
+			path = Terminal;
+			sourceTree = "<group>";
+		};
+		C0B284724BDFF6F5A5A55C92 /* Presentation */ = {
+			isa = PBXGroup;
+			children = (
+				DD56934BD448DF367CCC8C27 /* ConsoleCommandTests.swift */,
+				86F44B0C95580FC88ED880FD /* ConsoleDetailPresentationTests.swift */,
+				9D22BD103F3CD9127066426E /* ConsoleEmptyDetailPresentationTests.swift */,
+				107722DE7ECD0406951E6B74 /* ConsoleHostSectionHeaderPresentationTests.swift */,
+				512561E4D83FFB6575A1A8A5 /* ConsoleHostStatusPresentationTests.swift */,
+				73FE6F616BC224304FEBA2F8 /* ConsoleSheetPresentationTests.swift */,
+				BFF345ABEDF3CCB4D5748354 /* ConsoleSplitPresentationTests.swift */,
+				5825AEB7185E363AE08F8EB1 /* ConsoleTabBarBridgeTests.swift */,
+				8D2A24209EC3661CE162743E /* DetailCrossfadeTests.swift */,
+				A2FDB99BA76C2379B0590B3B /* HostTelemetryPresentationTests.swift */,
+				126DE4AA09228412D12EE4E6 /* LiveInAnotherWindowPresentationTests.swift */,
+			);
+			path = Presentation;
+			sourceTree = "<group>";
+		};
+		C4D2CE32FE9D7200504D9EA8 /* Snippets */ = {
+			isa = PBXGroup;
+			children = (
+				962BDE6D5BFCD443EC3B5FF4 /* SnippetStoreTests.swift */,
+				CC67B000BBBD99D10CB7A30E /* SnippetTests.swift */,
+			);
+			path = Snippets;
 			sourceTree = "<group>";
 		};
 		CA64F2E56275EA06F4C854E0 = {
@@ -1875,6 +2088,66 @@
 			path = HeelerNotificationCore;
 			sourceTree = "<group>";
 		};
+		D1E1481C195FB2D31C34A92E /* AgentDetail */ = {
+			isa = PBXGroup;
+			children = (
+				527A0944EDF47AC0D14E3B71 /* AgentActionMenuContent.swift */,
+				276B4E744F8A3BF386189D8A /* AgentComposerStore.swift */,
+				B52407E936051CF1EF746647 /* AgentComposerView.swift */,
+				6056108BDA8023BCEC2D7AA7 /* AgentControlKeyboard.swift */,
+				E0CF924A5A56449015AB3AAE /* AgentDetailHeader.swift */,
+				C1AA33CB009DE705AC691967 /* AgentDetailStatusChrome.swift */,
+				733AB85D0EBE3F90487289EA /* AgentDetailView.swift */,
+				E7F93F9925E94FF2C2B0254B /* AgentDirectInputChrome.swift */,
+				EAF7CDC80C0B17DEDB5F55A8 /* AgentDirectInputPresentation.swift */,
+				370A6461E16FB281B88126B4 /* AgentFocusCoordinator.swift */,
+				975930A08C678FD7A8551B07 /* AgentSessionUsage.swift */,
+				8351C76E39718F8E22210B8F /* AgentSessionUsageStore.swift */,
+				029887EC83335A8AED8C8ABC /* AgentUsageStrip.swift */,
+				D663C74D9F4453BB34CA7A36 /* ComposerDrop.swift */,
+				5A001C1028C859D6281E1642 /* InputShortcutStripPresentation.swift */,
+				17631B548FA0C56DD5318D7A /* MessageJumpControl.swift */,
+			);
+			path = AgentDetail;
+			sourceTree = "<group>";
+		};
+		D27BA222B07B23CB25D6F7E6 /* Wire */ = {
+			isa = PBXGroup;
+			children = (
+				D5C058D102046A707547A0FD /* GeneratedWireTypesTests.swift */,
+				16A6D0F6E54809BDE46AC1AE /* HerdrEventsTests.swift */,
+				CB90BB1A82BAAD178E1258F3 /* HerdrHostPathTests.swift */,
+				31F09325DE68693680E5A3BB /* HerdrSocketLocationTests.swift */,
+				A30FA0CFA49274EB428AD3E0 /* HerdrWireTests.swift */,
+				F261A0911D08819AFC013F1E /* JSONValueTests.swift */,
+				CC27CC486359B99A90601F9C /* RemoteHostEnvironmentTests.swift */,
+				2EE4C8B03B06071B09C6D300 /* RemoteHostPathTests.swift */,
+			);
+			path = Wire;
+			sourceTree = "<group>";
+		};
+		D451832E1027A3E8E2D2091D /* Attach */ = {
+			isa = PBXGroup;
+			children = (
+				50F8ED10B8A8A33D307789E6 /* AgentAttachStore.swift */,
+				ACE3FB96A86B3835C9168B5D /* AgentTerminalCache.swift */,
+				F234ED041A4A2835A59A7510 /* AgentTerminalView.swift */,
+				5870640477FDEB252DEE80B7 /* AttachLinkIndex.swift */,
+				FBE2F11B705B68BB1FBE993D /* AttachRestorationTrace.swift */,
+				F07A0F64626D74A8EC9A1FE2 /* AttachTerminalStore.swift */,
+				175D872736F56BE7D98A5A40 /* ShellTerminalStore.swift */,
+				819E36D9E9AE398B986ECACC /* ShellTerminalView.swift */,
+				58A1E19B4FC5774FEC1AFD71 /* TerminalConnectionPool.swift */,
+				B65B8AFEAFCE218D871E3F8F /* TerminalListPresentation.swift */,
+				E9F2E0AFE933B0CC1F932006 /* TerminalListView.swift */,
+				8ED55B6D7C29BC534BC116FE /* TerminalRetentionBudget.swift */,
+				0DAC3DCDEF81B14A2019DDBE /* TerminalStatusDialog.swift */,
+				39AB9600ADA84D3C0E461B8C /* WorkspaceTerminalDetailView.swift */,
+				41234EB3A4D26FF87A07F9D3 /* WorkspaceTerminalDrawer.swift */,
+			);
+			path = Attach;
+			sourceTree = "<group>";
+		};
 		D58AE1771E141F40819928C7 /* Attachments */ = {
 			isa = PBXGroup;
 			children = (
@@ -1892,6 +2165,23 @@
 				BCDD3A343C4D08ED707188AF /* NotificationService.swift */,
 			);
 			path = HeelerNotificationService;
+			sourceTree = "<group>";
+		};
+		DF682C79ABE664A8242255F5 /* AgentList */ = {
+			isa = PBXGroup;
+			children = (
+				64D3B8E2EB97A8376B333914 /* AgentNameTests.swift */,
+				486179D8400BD10ECC235EFE /* AgentRowLayoutResolverTests.swift */,
+				2E6197EAECAF3B4FFE220A04 /* AgentRowLayoutStoreTests.swift */,
+				431389855EAA66004BCCB5B9 /* AgentRowLayoutTests.swift */,
+				65694F7E35A3A8B1148AC4B2 /* AgentRowRendererTests.swift */,
+				48B853441AF972F5F05ADA67 /* AgentStatusPaletteTests.swift */,
+				443200EE85ADB91172DCFA90 /* ConsoleAgentSearchTests.swift */,
+				4D0218973C687D6D07E82963 /* ConsoleListPresentationStoreTests.swift */,
+				768235F2FBD7790800281BC3 /* PinnedAgentsStoreTests.swift */,
+				9F979754410821940D0C4DEC /* SolvingOrbRendererTests.swift */,
+			);
+			path = AgentList;
 			sourceTree = "<group>";
 		};
 		E8F5B9516C3E10514EEF94EC /* Settings */ = {
@@ -1922,6 +2212,20 @@
 				A2CED0240EA91B680CF3A758 /* TerminalZoomSettings.swift */,
 			);
 			path = Settings;
+			sourceTree = "<group>";
+		};
+		EC582263C609A976BF6B72A8 /* Attachments */ = {
+			isa = PBXGroup;
+			children = (
+				F4616CECA2722086A6B8B490 /* ComposerAttachmentTests.swift */,
+				239FD696B72E804AE3D85D72 /* ComposerStagingStoreTests.swift */,
+				0C833B5BA50276247A54258B /* FilePreparerTests.swift */,
+				C4889F56EFEFCC5004A55B4C /* ImagePreparerTests.swift */,
+				7A8ED9AD5019F303932B0F9C /* ImageStagingE2ETests.swift */,
+				64B0C3E8DD054078EF85AB5A /* ImageStagingTests.swift */,
+				37A3D919A216A921D420F00D /* StagingPhaseBarrierTests.swift */,
+			);
+			path = Attachments;
 			sourceTree = "<group>";
 		};
 		EF8998AE7ED8477BE97A2919 /* Generated */ = {

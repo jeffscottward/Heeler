@@ -287,6 +287,7 @@ struct LicenseNoticeInventoryTests {
 
     private var repositoryRoot: URL {
         URL(fileURLWithPath: #filePath)
+            .deletingLastPathComponent()  // Settings
             .deletingLastPathComponent()  // HeelerTests
             .deletingLastPathComponent()  // Tests
             .deletingLastPathComponent()  // repo root
@@ -459,6 +460,7 @@ struct LicenseNoticeInventoryTests {
 struct AcknowledgementsRouteIdentityTests {
     private var repositoryRoot: URL {
         URL(fileURLWithPath: #filePath)
+            .deletingLastPathComponent()
             .deletingLastPathComponent()
             .deletingLastPathComponent()
             .deletingLastPathComponent()

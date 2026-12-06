@@ -85,6 +85,8 @@ struct SSHSourcePolicyTests {
     }
 
     private static let repositoryRoot = URL(fileURLWithPath: #filePath)
+        .deletingLastPathComponent()  // Session
+        .deletingLastPathComponent()  // Transport
         .deletingLastPathComponent()  // HeelerTests
         .deletingLastPathComponent()  // Tests
         .deletingLastPathComponent()  // repo root

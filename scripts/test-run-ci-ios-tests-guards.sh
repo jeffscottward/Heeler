@@ -29,7 +29,7 @@
 #     ship inside the fix for it.
 #
 # Fixtures are derived from one committed capture of a real passing gate run,
-# scripts/testdata/gate-2f50170.log, whose only edit is that the developer home
+# scripts/fixtures/gate-2f50170.log, whose only edit is that the developer home
 # path it was recorded under is rewritten to /Users/ci. That substitution is
 # mechanical and total, and provably touches no line any guard or the lane
 # splitter reads. Everything else -- the per-lane logs the gate writes, and
@@ -47,7 +47,7 @@ unset inherited_setting
 
 repo_root="$(cd "$(dirname "$0")/.." && pwd)"
 gate_script="$repo_root/scripts/run-ci-ios-tests.sh"
-green_log="$repo_root/scripts/testdata/gate-2f50170.log"
+green_log="$repo_root/scripts/fixtures/gate-2f50170.log"
 work="$(mktemp -d "${TMPDIR:-/tmp}/heeler-gate-guards.XXXXXX")"
 trap 'rm -rf "$work"' EXIT
 

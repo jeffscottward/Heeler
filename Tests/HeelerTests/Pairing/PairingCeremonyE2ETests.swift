@@ -611,6 +611,7 @@ private struct PairingE2EEnvironment: Sendable {
         guard FileManager.default.isExecutableFile(atPath: nodePath) else { return nil }
 
         let repoRoot = URL(fileURLWithPath: #filePath)
+            .deletingLastPathComponent()  // Pairing
             .deletingLastPathComponent()  // HeelerTests
             .deletingLastPathComponent()  // Tests
             .deletingLastPathComponent()  // repo root

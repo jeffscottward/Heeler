@@ -24,13 +24,16 @@ Heeler (application, 264 Swift files)
  ├── HeelerNotificationService (app-extension, 1 Swift file) ──► HeelerNotificationCore (6 Swift files)
  └── HeelerWidgets (app-extension, 3 Swift files) ──► HeelerActivityCore (4 Swift files)
 
-HeelerTests (bundle.unit-test, 225 Swift files)
+HeelerTests (bundle.unit-test, 225 Swift files across 23 feature dirs + Support/)
  ├── Heeler, HeelerSSH, GhosttyTerminal
  └── plugin/test-vectors/*.json (shared wire fixtures)
 ```
 
-Top `Sources/Heeler/` feature folders by size:
-- `Console/` (84 files), `Changes/` (39), `Transport/` (29, incl. generated `HerdrAPITypes.swift`), `Settings/` (23), `Terminal/` (19), `Notifications/` (16), `Hosts/` (15), `Skills/` (8), `Support/` (8), `Pairing/` (6), `LiveActivities/` (4), `Snippets/` (4), `Attachments/` (2), `Images/` (2), `Demo/` (1), `Files/` (1).
+`Sources/Heeler/` feature folders (domain-bucketed, max 23 direct files/dir):
+- `Console/` (84 files across `Actions/` 13, `AgentDetail/` 16, `AgentList/` 12, `Attach/` 15, `Core/` 12, `Presentation/` 16)
+- `Changes/` (39 files across `Diff/` 10, `GitProbe/` 10, `Model/` 10, `Views/` 9)
+- `Transport/` (29 files across root core 11, `Credentials/` 10, `Wire/` 7, `Generated/` 1)
+- `Settings/` (23), `Terminal/` (19), `Notifications/` (16), `Hosts/` (15), `Skills/` (8), `Support/` (8), `Pairing/` (6), `LiveActivities/` (4), `Snippets/` (4), `Attachments/` (2), `Images/` (2), `Demo/` (1), `Files/` (1).
 
 ## 3. herdr Plugin (`plugin/src/`) Module DAG
 
