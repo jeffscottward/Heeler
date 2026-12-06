@@ -135,16 +135,44 @@ does, the link opens the Console.
 
 ## Stack
 
-- SwiftUI, iOS 18+, iPhone and iPad. iPad support is restored in 0.1.8 with Magic Keyboard shortcuts, multiwindow, and drag and drop.
-- The repository-local `Packages/HeelerSSH` (libssh2 + OpenSSL) for SSH
-- [libghostty-spm](https://github.com/lakr233/libghostty-spm) for terminal emulation and Metal rendering
+- SwiftUI, iOS 18+, iPhone and iPad (Magic Keyboard shortcuts, multiwindow, drag and drop).
+- Repository-local `Packages/HeelerSSH` (pinned libssh2 + OpenSSL) for SSH.
+- [libghostty-spm](https://github.com/lakr233/libghostty-spm) for terminal emulation and Metal rendering.
+- Node.js ESM herdr [plugin](plugin/README.md) and zero-dependency Cloudflare Workers [Push Relay](relay/README.md).
 
-See `docs/adr/` for why — the transport story in particular is not obvious.
+See `docs/adr/` for architectural decisions and [docs/agents/architecture-map.md](docs/agents/architecture-map.md) for the full module dependency map.
+
+## Directory Structure
+
+```text
+Heeler/
+├── Sources/
+│   ├── Heeler/                    # iOS app (Console, Terminal, Changes, Transport, Hosts, Pairing, Settings, ...)
+│   ├── HeelerActivityCore/        # Shared Live Activity models & deep links
+│   ├── HeelerNotificationCore/    # Shared notification envelope & crypto
+│   ├── HeelerNotificationService/ # Notification Service Extension (decryption)
+│   └── HeelerWidgets/             # Lock Screen & Dynamic Island Live Activities
+├── Tests/HeelerTests/             # Swift unit & E2E suites (consumes plugin/test-vectors/)
+├── Packages/HeelerSSH/            # Local Swift SSH package + pinned libssh2/OpenSSL XCFrameworks
+├── plugin/                        # herdr pairing & notification plugin (Node.js ESM, 100% line/func cov)
+│   ├── src/                       # Modular CLI entrypoints, hook runtime, pairing & activity modules
+│   ├── test/                      # Unit & process-boundary Node test suites
+│   └── test-vectors/              # Cross-language Swift/Node wire contract vectors
+├── relay/                         # Stateless APNs Push Relay (Cloudflare Worker, zero deps, 100% cov)
+├── landing/                       # Marketing site (Astro + Cloudflare Workers)
+├── scripts/                       # Codegen (herdr-schema.json), CI runners, simulator & SSH tooling
+├── docs/                          # ADRs (docs/adr/), guides (docs/guides/), agent maps (docs/agents/)
+├── output/                        # App Store screenshot mockup generators & exports
+├── Heeler.xcodeproj/              # Committed Xcode project generated from project.yml
+├── project.yml                    # XcodeGen specification
+└── Makefile                       # Unified build, simulator test, tooling, and release targets
+```
 
 ## Contributing
 
 Issues and PRs are welcome — see [CONTRIBUTING.md](CONTRIBUTING.md) for
-layout, build/test, and conventions.
+layout, build/test, and conventions. Sibling deliverables: [plugin](plugin/README.md),
+[relay](relay/README.md), and [landing](landing/README.md).
 
 ## Status
 

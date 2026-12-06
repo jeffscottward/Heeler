@@ -3,7 +3,8 @@
 Start with the row matching the task, then follow its state owner before reading
 the concrete transport. The paths are current implementation pointers; dated
 research and original ADR rationale remain evidence for their recorded versions.
-Use [CONTEXT.md](../../CONTEXT.md) for vocabulary and [testing.md](testing.md) to
+Use [CONTEXT.md](../../CONTEXT.md) for vocabulary, [architecture-map.md](architecture-map.md)
+for the cross-surface module dependency graph, and [testing.md](testing.md) to
 choose the verification lane. Update a row when moving its owner or replacing
 its contract.
 
@@ -106,8 +107,8 @@ from live Host reads.
 
 | Area | Entry and verification |
 | --- | --- |
-| herdr plugin | [plugin/README.md](../../plugin/README.md), `plugin/herdr-plugin.toml`, `npm test` in `plugin/` |
-| Push Relay | [relay/README.md](../../relay/README.md), `npm test` in `relay/` |
+| herdr plugin | [plugin/README.md](../../plugin/README.md), `plugin/herdr-plugin.toml`, `npm run test:coverage` in `plugin/` |
+| Push Relay | [relay/README.md](../../relay/README.md), `npm run test:coverage` in `relay/` |
 | Marketing site | [landing](../../landing), its `package.json` scripts, [landing CI](../../.github/workflows/landing.yml) |
 | Wire types | [generate-wire-types.py](../../scripts/generate-wire-types.py) consumes the committed [herdr-schema.json](../../scripts/herdr-schema.json); generated output is [Transport/Generated](../../Sources/Heeler/Transport/Generated) |
 | App/package CI | [ci.yml](../../.github/workflows/ci.yml), [run-ci-ios-tests.sh](../../scripts/run-ci-ios-tests.sh), [testing.md](testing.md) |
