@@ -122,7 +122,7 @@ The existing [demo composition](../../Sources/Heeler/Demo/DemoScreenshotMode.swi
 provides invented data and process-local settings, but its Live Activity
 coordinator has a nil device token and fresh opt-in preferences. Therefore
 `--demo-screenshots` alone is not a real ActivityKit state harness.
-[AgentActivityPresentationTests](../../Tests/HeelerTests/AgentActivityPresentationTests.swift)
+[AgentActivityPresentationTests](../../Tests/HeelerTests/LiveActivities/AgentActivityPresentationTests.swift)
 exercise widget subviews and height calculations; they do not prove the
 system island's clipping or touch behavior. Use these existing seams for
 future deterministic scenarios instead of repeating transient production

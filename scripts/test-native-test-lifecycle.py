@@ -27,7 +27,7 @@ def block(source: str, name: str) -> str:
 
 class LifecycleContracts(unittest.TestCase):
     def test_foreground_failure_waits_for_the_live_pane_stream_before_closing(self):
-        source = read("Tests/HeelerTests/AppForegroundRecoveryTests.swift")
+        source = read("Tests/HeelerTests/App/AppForegroundRecoveryTests.swift")
         body = block(source, "aFailedHostIsAskedAgainWhicheverNonRetryableClassStoppedIt")
         self.assertIn("waitUntilPaneResubscribeSettles(on: stopped)", body)
         self.assertLess(body.index("waitUntilPaneResubscribeSettles(on: stopped)"),
@@ -52,7 +52,7 @@ class LifecycleContracts(unittest.TestCase):
         self.assertLess(source.index('("selection started")'), source.index("try await prepare(source)"))
 
     def test_preceding_surface_tests_close_roots_even_when_the_body_throws(self):
-        source = read("Tests/HeelerTests/AgentSurfaceReplacementTests.swift")
+        source = read("Tests/HeelerTests/Console/Attach/AgentSurfaceReplacementTests.swift")
         for name in ["composerDetailRendersAttachButSendsOnlyThroughPrompt",
                      "aReplacementSurfaceTakesOverTheFeed",
                      "anAgentSwitchBuildsASurfaceForTheNewStore"]:
@@ -83,13 +83,13 @@ class LifecycleContracts(unittest.TestCase):
         self.assertIn("preparer.prepare(selection)", adapter)
         self.assertIn("@Sendable (String) -> Void", adapter)
         self.assertRegex(adapter, r'#if DEBUG\s+preparationObserverForTesting\?\("started"\)')
-        test = block(read("Tests/HeelerTests/AgentSurfaceReplacementTests.swift"), "assertPossibleSuspensionRecovery")
+        test = block(read("Tests/HeelerTests/Console/Attach/AgentSurfaceReplacementTests.swift"), "assertPossibleSuspensionRecovery")
         self.assertIn("observeImagePreparationForTesting", test)
         self.assertIn("DataImageSelection(data: Data([0x01]))", test)
         self.assertIn("observeImagePreparationForTesting(nil)", test)
 
     def test_attach_recovery_cleans_up_on_success_and_thrown_failure(self):
-        source = read("Tests/HeelerTests/AgentSurfaceReplacementTests.swift")
+        source = read("Tests/HeelerTests/Console/Attach/AgentSurfaceReplacementTests.swift")
         test = block(source, "assertPossibleSuspensionRecovery")
         self.assertIn("withClosingAttachOwner", test)
         cleanup = block(source, "withClosingAttachOwner")
@@ -109,7 +109,7 @@ class LifecycleContracts(unittest.TestCase):
         self.assertIn("AgentSurfaceReplacementTests HEELER_STAGING_RECOVERY_ITERATIONS 9 20", diagnostic)
 
     def test_starvation_recovers_at_the_timeout_boundary_without_changing_deadlines(self):
-        source = read("Tests/HeelerTests/WeakNetworkE2ETests.swift")
+        source = read("Tests/HeelerTests/Transport/E2E/WeakNetworkE2ETests.swift")
         method = block(source, "starvedLinkTimesOutAndRecovers")
         self.assertIn("settings.requestTimeout = .seconds(4)", method)
         self.assertIn("await transport.runNextStreamLocalTimeoutHookForTesting", method)
@@ -141,7 +141,7 @@ class LifecycleContracts(unittest.TestCase):
         self.assertIn("catch {\n                        invalidateResources()", exchange)
 
     def test_inventory_counter_is_captured_after_initial_subscription_resync(self):
-        source = read("Tests/HeelerTests/ConsoleTerminalInventoryTests.swift")
+        source = read("Tests/HeelerTests/Console/Attach/ConsoleTerminalInventoryTests.swift")
         method = block(source, "frequentPaneUpdatesRefreshMetadataWithoutSnapshotRequests")
         self.assertIn("await transport.gateNextSnapshot(using: snapshotGate)", method)
         self.assertIn("await transport.gateNextSubscription(using: subscriptionGate)", method)
@@ -154,7 +154,7 @@ class LifecycleContracts(unittest.TestCase):
         self.assertIn('store.terminals.first?.cwd == "/work/19"', method)
 
     def test_terminal_key_fixture_cleans_up_failed_preparation_and_keeps_its_probe_bound(self):
-        source = read("Tests/HeelerTests/TerminalKeyModifiersTests.swift")
+        source = read("Tests/HeelerTests/Terminal/TerminalKeyModifiersTests.swift")
         make = block(source, "make")
         self.assertIn("catch {", make)
         self.assertIn("fixture.close()", make)
@@ -192,7 +192,7 @@ class LifecycleContracts(unittest.TestCase):
         self.assertIn("if !ownsSend, libssh2_channel_eof", source)
 
     def test_full_keyboard_waits_for_visible_geometry_and_cleans_up_on_failure(self):
-        source = read("Tests/HeelerTests/TerminalBackspaceButtonTests.swift")
+        source = read("Tests/HeelerTests/Terminal/TerminalBackspaceButtonTests.swift")
         method = block(source, "fullKeyboardKeepsRepeatingAcrossViewUpdates")
         self.assertIn("withTestWindow(", method)
         self.assertLess(method.index("!button.bounds.isEmpty"), method.index("press.begin()"))
@@ -223,7 +223,7 @@ class LifecycleContracts(unittest.TestCase):
         self.assertLess(source.index("task.cancel()"), source.index("await task.value"))
 
     def test_fixture_teardown_runs_on_success_and_thrown_failure(self):
-        source = read("Tests/HeelerTests/HostLiveActivityCoordinatorTests.swift")
+        source = read("Tests/HeelerTests/LiveActivities/HostLiveActivityCoordinatorTests.swift")
         scope = block(source, "withFixture")
         self.assertEqual(scope.count("await tearDown()"), 2)
         self.assertIn("throw error", scope)
@@ -236,11 +236,11 @@ class LifecycleContracts(unittest.TestCase):
         self.assertEqual(scope.count("await hideTestWindowWhenSettled(window)"), 2)
         self.assertEqual(scope.count("window.rootViewController = nil"), 2)
         self.assertIn("throw error", scope)
-        views = read("Tests/HeelerTests/ChangesReferenceViewTests.swift")
+        views = read("Tests/HeelerTests/Changes/Overview/ChangesReferenceViewTests.swift")
         self.assertNotIn("defer { window.isHidden = true }", views)
 
     def test_native_regressions_use_a_barrier_not_an_arbitrary_sleep(self):
-        source = read("Tests/HeelerTests/HostLiveActivityCoordinatorTests.swift")
+        source = read("Tests/HeelerTests/LiveActivities/HostLiveActivityCoordinatorTests.swift")
         test = block(source, "stoppingCancelsAnInFlightTokenWrite")
         self.assertIn("CancellablePhaseGate()", test)
         self.assertIn("notificationRegistrationWriteIsBlocked", test)
@@ -248,7 +248,7 @@ class LifecycleContracts(unittest.TestCase):
         self.assertNotIn("Task.sleep", test)
         self.assertIn("await coordinator.stop()", block(source, "stopWithDeadline"))
         block(source, "fixtureTeardownReleasesTheCoordinatorAndSubscriptions")
-        block(read("Tests/HeelerTests/ChangesReferenceViewTests.swift"), "failingWindowScopeStillDetachesTheHostingRoot")
+        block(read("Tests/HeelerTests/Changes/Overview/ChangesReferenceViewTests.swift"), "failingWindowScopeStillDetachesTheHostingRoot")
 
 
 if __name__ == "__main__":

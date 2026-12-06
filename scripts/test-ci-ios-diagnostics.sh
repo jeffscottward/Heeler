@@ -72,7 +72,7 @@ if not any(line.strip().startswith("name: ios-diagnostic-") for line in reusable
 print("Passed workflow dispatch, reusable entrypoint and full-gate isolation contracts.")
 PYWORKFLOW
 
-python3 - "$repo_root/Tests/HeelerTests/FileDiffLayoutViewTests.swift" <<'PYLAYOUT'
+python3 - "$repo_root/Tests/HeelerTests/Changes/Diff/FileDiffLayoutViewTests.swift" <<'PYLAYOUT'
 from pathlib import Path
 import re
 import sys
