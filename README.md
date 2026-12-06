@@ -147,12 +147,17 @@ See `docs/adr/` for architectural decisions and [docs/agents/architecture-map.md
 ```text
 Heeler/
 ├── Sources/
-│   ├── Heeler/                    # iOS app (Console, Terminal, Changes, Transport, Hosts, Pairing, Settings, ...)
+│   ├── Heeler/                    # iOS app organized by feature domain
+│   │   ├── Console/               # Core, AgentList, AgentDetail, Attach, Presentation, Actions
+│   │   ├── Changes/               # GitProbe, Diff, Model, Views
+│   │   ├── Transport/             # Core SSH/events session + Credentials, Wire, Generated
+│   │   ├── Terminal/              # libghostty Metal view, keyboard & input controller
+│   │   └── ...                    # Hosts, Pairing, Settings, Notifications, LiveActivities, Skills, Snippets, Attachments, Images, Files, Demo, Support, Resources
 │   ├── HeelerActivityCore/        # Shared Live Activity models & deep links
 │   ├── HeelerNotificationCore/    # Shared notification envelope & crypto
 │   ├── HeelerNotificationService/ # Notification Service Extension (decryption)
 │   └── HeelerWidgets/             # Lock Screen & Dynamic Island Live Activities
-├── Tests/HeelerTests/             # Swift unit & E2E suites (consumes plugin/test-vectors/)
+├── Tests/HeelerTests/             # Feature-mirrored Swift unit & E2E suites (23 feature dirs + Support/, consumes plugin/test-vectors/)
 ├── Packages/HeelerSSH/            # Local Swift SSH package + pinned libssh2/OpenSSL XCFrameworks
 ├── plugin/                        # herdr pairing & notification plugin (Node.js ESM, 100% line/func cov)
 │   ├── src/                       # Modular CLI entrypoints, hook runtime, pairing & activity modules
@@ -160,8 +165,8 @@ Heeler/
 │   └── test-vectors/              # Cross-language Swift/Node wire contract vectors
 ├── relay/                         # Stateless APNs Push Relay (Cloudflare Worker, zero deps, 100% cov)
 ├── landing/                       # Marketing site (Astro + Cloudflare Workers)
-├── scripts/                       # Codegen (herdr-schema.json), CI runners, simulator & SSH tooling
-├── docs/                          # ADRs (docs/adr/), guides (docs/guides/), agent maps (docs/agents/)
+├── scripts/                       # Codegen (herdr-schema.json), CI runners, directory-hygiene & doc guards, fixtures/
+├── docs/                          # ADRs (docs/adr/), guides (docs/guides/), agent maps (docs/agents/), plans (docs/plans/)
 ├── output/                        # App Store screenshot mockup generators & exports
 ├── Heeler.xcodeproj/              # Committed Xcode project generated from project.yml
 ├── project.yml                    # XcodeGen specification
