@@ -122,11 +122,11 @@ targets:
       - Sources/HeelerNotificationService
       - Sources/HeelerNotificationCore
       - Sources/Heeler/Support/Base64URL.swift
-      - Sources/Heeler/Transport/SecretStore.swift
+      - Sources/Heeler/Transport/Credentials/SecretStore.swift
       # For AgentStatus; Foundation-only by construction (JSONValue is the
       # generated file's one in-repo dependency).
       - Sources/Heeler/Transport/Generated/HerdrAPITypes.swift
-      - Sources/Heeler/Transport/JSONValue.swift
+      - Sources/Heeler/Transport/Wire/JSONValue.swift
     entitlements:
       path: Sources/HeelerNotificationService/HeelerNotificationService.entitlements
       properties:
@@ -168,14 +168,14 @@ targets:
       - Sources/HeelerActivityCore
       - Sources/HeelerNotificationCore
       - Sources/Heeler/Support/Base64URL.swift
-      - Sources/Heeler/Transport/SecretStore.swift
+      - Sources/Heeler/Transport/Credentials/SecretStore.swift
       # For AgentStatus; Foundation-only by construction (JSONValue is the
       # generated file's one in-repo dependency). NotificationEnvelope in
       # HeelerNotificationCore needs it.
       - Sources/Heeler/Transport/Generated/HerdrAPITypes.swift
-      - Sources/Heeler/Transport/JSONValue.swift
+      - Sources/Heeler/Transport/Wire/JSONValue.swift
       # Shared with the app Console; single hex owner for status colors (#247).
-      - Sources/Heeler/Console/AgentStatusPalette.swift
+      - Sources/Heeler/Console/AgentList/AgentStatusPalette.swift
     entitlements:
       path: Sources/HeelerWidgets/HeelerWidgets.entitlements
       properties:
