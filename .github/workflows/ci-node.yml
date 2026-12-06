@@ -58,8 +58,8 @@ jobs:
           node-version: 24
       - name: Install dependencies
         run: npm ci
-      - name: Run plugin tests
-        run: npm test
+      - name: Run plugin tests with coverage gate
+        run: npm run test:coverage
 
   relay-test:
     name: Push relay (Node)
@@ -73,8 +73,8 @@ jobs:
         with:
           node-version: 24
       # The relay has zero dependencies, so there is no install step.
-      - name: Run relay tests
-        run: npm test
+      - name: Run relay tests with coverage gate
+        run: npm run test:coverage
 
   codegen-drift:
     name: Wire-type codegen drift

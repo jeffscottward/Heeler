@@ -6,16 +6,28 @@
 
 import { spawnSync } from "node:child_process";
 
-const herdr = process.env.HERDR_BIN_PATH ?? "herdr";
-const plugin = process.env.HERDR_PLUGIN_ID ?? "heeler";
+import { isMainModule } from "./hook-runtime.js";
 
-const result = spawnSync(
-  herdr,
-  ["plugin", "pane", "open", "--plugin", plugin, "--entrypoint", "pair"],
-  { stdio: "inherit" },
-);
+export function runPairAction({
+  env = process.env,
+  spawnSyncFn = spawnSync,
+  stderr = process.stderr,
+} = {}) {
+  const herdr = env.HERDR_BIN_PATH ?? "herdr";
+  const plugin = env.HERDR_PLUGIN_ID ?? "heeler";
 
-if (result.error) {
-  process.stderr.write(`failed to run herdr: ${result.error.message}\n`);
+  const result = spawnSyncFn(
+    herdr,
+    ["plugin", "pane", "open", "--plugin", plugin, "--entrypoint", "pair"],
+    { stdio: "inherit" },
+  );
+
+  if (result.error) {
+    stderr.write(`failed to run herdr: ${result.error.message}\n`);
+  }
+  return result.status ?? 1;
 }
-process.exit(result.status ?? 1);
+
+if (isMainModule(import.meta.url)) {
+  process.exit(runPairAction());
+}
